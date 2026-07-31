@@ -1,7 +1,7 @@
 ---
 title: "Tab X Overview"
 description: "Download, load, and use the Tab X Chrome new tab extension."
-date: "2026-06-18"
+date: "2026-07-31"
 category: "Tab X"
 ---
 
@@ -9,7 +9,7 @@ Tab X is a local Chrome Manifest V3 extension that replaces the default new tab 
 
 ## Download
 
-Tab X 2.0.0 is currently distributed through GitHub source.
+Tab X 2.0.1 is currently distributed through GitHub source.
 
 | Package | Link |
 |---------|------|
@@ -18,9 +18,9 @@ Tab X 2.0.0 is currently distributed through GitHub source.
 
 ## Chrome Web Store status
 
-- Current submitted version: **2.0.0**
+- Current submitted version: **2.0.1**
 - Chrome Web Store item ID: `mdpnfjjeclibnejfdcfnbclhdhjannac`
-- Submission date: June 18, 2026
+- Submission date: July 31, 2026
 - Current store status: **Pending review**
 - Publication mode: publish automatically after review approval
 
@@ -41,6 +41,7 @@ If you already loaded Tab X before, click **Reload** on the extension card after
 
 - **New tab dashboard** — Replaces Chrome's new tab page with a local Apple-inspired workspace
 - **Ganzhi and word clock** — Shows Ganzhi time, natural-language English time, and an open-tab count badge
+- **Live search suggestions** — Shows up to eight Google suggestions with keyboard and pointer navigation
 - **Grouped tabs** — Organizes open tabs by main domain, special homepages, and localhost ports
 - **Sorting and expansion** — Sorts by most tabs, domain name, or recent activity, and expands large groups after the first 8 tabs
 - **Top sites** — Shows Chrome top sites, history fallback shortcuts, manual shortcuts, and drag-to-save shortcuts
@@ -58,10 +59,10 @@ Tab X does not run a Tab X server and does not require an app account, Node.js, 
 | New tab replacement | Chrome Manifest V3 `chrome_url_overrides.newtab` |
 | Open tab grouping, counting, focusing, and closing | `chrome.tabs`, `chrome.windows` |
 | Open tab count badge | `chrome.action` in the service worker |
-| Search box | `chrome.search`, with URL fallback |
+| Search box | `chrome.search`, with URL fallback and live suggestions from `suggestqueries.google.com` |
 | Top site shortcuts | `chrome.topSites`, with `chrome.history` fallback |
 | Site icons | Chrome extension `/_favicon/` API with initials fallback |
-| New tab favicon | Bundled Chrome-style `icons/newtab-favicon.svg` asset |
+| New tab favicon | Bundled Tab X logo at `icons/newtab-favicon.png` |
 | Saved for later + Archived | `chrome.storage.sync` keys `savedForLater`, `archived`; sanitized to `url`, `title`, and `timestamp` |
 | Legacy saved-record migration | Old `chrome.storage.local` key `deferred` is migrated once into sync storage |
 | Manual shortcuts | `chrome.storage.local` key `favoriteLinks` |
@@ -71,6 +72,14 @@ Tab X does not run a Tab X server and does not require an app account, Node.js, 
 | Confetti | DOM/CSS animation |
 
 Use Google Chrome with Manifest V3 support, and enable Developer mode for manual loading.
+
+## What changed in 2.0.1
+
+- Adds live Google search suggestions after at least two characters, with up to eight results
+- Supports keyboard navigation with the arrow keys, Enter, and Escape, plus pointer selection
+- Adds the `suggestqueries.google.com` host permission; search-box text is sent to Google's suggestion service while typing
+- Replaces the extension icon and new tab favicon with the new hexagon-cube Tab X logo
+- Updates the extension description and Chrome Web Store submission to version 2.0.1
 
 ## What changed in 2.0.0
 

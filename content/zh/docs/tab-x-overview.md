@@ -1,7 +1,7 @@
 ---
 title: "Tab X 使用说明"
 description: "下载、加载与使用 Tab X Chrome 新标签页扩展。"
-date: "2026-06-18"
+date: "2026-07-31"
 category: "Tab X"
 ---
 
@@ -9,7 +9,7 @@ Tab X 是一个本地运行的 Chrome Manifest V3 扩展，会替换默认新标
 
 ## 下载
 
-Tab X 2.0.0 目前通过 GitHub 源码分发。
+Tab X 2.0.1 目前通过 GitHub 源码分发。
 
 | 包 | 链接 |
 |----|------|
@@ -18,9 +18,9 @@ Tab X 2.0.0 目前通过 GitHub 源码分发。
 
 ## Chrome Web Store 状态
 
-- 当前提交版本：**2.0.0**
+- 当前提交版本：**2.0.1**
 - Chrome Web Store item ID：`mdpnfjjeclibnejfdcfnbclhdhjannac`
-- 提交日期：2026-06-18
+- 提交日期：2026-07-31
 - 当前商店状态：**Pending review**
 - 发布方式：审核通过后自动发布
 
@@ -41,6 +41,7 @@ Tab X 2.0.0 目前通过 GitHub 源码分发。
 
 - **新标签页仪表盘** — 替换 Chrome 默认新标签页，形成 Apple 风格的本地工作区
 - **干支时钟与英文时钟** — 展示干支时间、英文自然语言时钟和打开标签数量徽标
+- **实时搜索联想** — 最多展示 8 条 Google 搜索建议，支持键盘和鼠标操作
 - **标签分组** — 按主域名、首页类标签和 localhost 端口整理打开的标签
 - **排序与展开** — 可按标签数量、域名 A-Z 或最近活跃排序，大分组默认显示前 8 个并可展开
 - **常用站点** — 展示 Chrome Top sites、历史回退入口、手动快捷入口和拖拽保存入口
@@ -58,10 +59,10 @@ Tab X 不运行 Tab X 服务器，也不需要应用账号、Node.js、npm 或�
 | 新标签页替换 | Chrome Manifest V3 `chrome_url_overrides.newtab` |
 | 打开标签分组、计数、聚焦与关闭 | `chrome.tabs`, `chrome.windows` |
 | 打开标签数量徽标 | service worker 中的 `chrome.action` |
-| 搜索框 | `chrome.search`，并带有 URL 回退 |
+| 搜索框 | `chrome.search`，并带有 URL 回退和来自 `suggestqueries.google.com` 的实时联想 |
 | 常用站点快捷入口 | `chrome.topSites`，并带有 `chrome.history` 回退 |
 | 网站图标 | Chrome 扩展 `/_favicon/` API，并用首字母兜底 |
-| 新标签页 favicon | 内置 Chrome 风格 `icons/newtab-favicon.svg` 资源 |
+| 新标签页 favicon | 内置 Tab X Logo `icons/newtab-favicon.png` 资源 |
 | 稍后再看 + Archived | `chrome.storage.sync` keys `savedForLater`, `archived`；写入前压缩为 `url`, `title`, `timestamp` |
 | 旧版稍后再看迁移 | 旧 `chrome.storage.local` key `deferred` 会在首次运行时合并迁移到同步存储 |
 | 手动快捷入口 | `chrome.storage.local` key `favoriteLinks` |
@@ -71,6 +72,14 @@ Tab X 不运行 Tab X 服务器，也不需要应用账号、Node.js、npm 或�
 | 礼花动画 | DOM/CSS animation |
 
 支持 Manifest V3 的 Google Chrome，且手动加载时需要开启开发者模式。
+
+## 2.0.1 更新重点
+
+- 输入至少 2 个字符后显示 Google 实时搜索联想，最多展示 8 条结果
+- 支持方向键、Enter、Escape 以及鼠标选择搜索建议
+- 新增 `suggestqueries.google.com` 主机权限；输入搜索框的文字会在键入时发送给 Google 联想服务
+- 扩展图标和新标签页 favicon 更新为新的六边形立方体 Tab X Logo
+- 更新扩展描述，并将 Chrome Web Store 提交版本升级至 2.0.1
 
 ## 2.0.0 更新重点
 

@@ -193,14 +193,14 @@
       "tags": ["Chrome extension", "New tab", "Tab manager", "Chrome sync"],
       "homeHighlights": [
         "Apple-inspired new tab dashboard for tab-heavy browsing",
-        "Grouped tabs, synced saved/archive lists, badge counts, and theme switching",
+        "Grouped tabs, live search suggestions, synced saved/archive lists, and theme switching",
         "No Tab X server, app account, build step, npm, or database"
       ],
       "metadata": {
         "macos": "Google Chrome with Manifest V3 support",
         "downloadFormat": "Source zip / unpacked extension",
         "dataLocation": "Chrome storage: sync for saved/archive records, local for shortcuts and preferences",
-        "networkAccess": "No Tab X server, app account, npm, or database required",
+        "networkAccess": "Google search suggestions; no Tab X server, app account, npm, or database",
         "releaseChannel": "GitHub source; Chrome Web Store pending review"
       },
       "installNoteTitle": "Install note",
@@ -211,18 +211,20 @@
       "features": [
         "Replaces Chrome's new tab page with an Apple-inspired local dashboard",
         "Shows Ganzhi time, a natural-language word clock, and an open-tab count badge",
+        "Offers live Google search suggestions with keyboard and pointer navigation",
         "Groups open tabs by main domain, homepages, and localhost ports with expandable lists",
         "Sorts open tab groups by most tabs, domain name, or recent activity",
         "Shows top sites, manual shortcuts, drag-to-save shortcuts, and hidden automatic shortcuts",
         "Saves tabs for later and archives completed items with chrome.storage.sync",
         "Follows system dark mode and includes a manual footer theme toggle",
+        "Uses a new hexagon-cube logo across the extension and new tab favicon",
         "Migrates legacy local deferred records into lightweight synced records",
         "Runs inside Chrome with no Tab X server, app account, build step, npm, or database"
       ],
       "faq": [
         {
           "question": "Is Tab X on the Chrome Web Store?",
-          "answer": "Version 2.0.0 has been submitted to the Chrome Web Store and is pending review. Until it is approved, download the source zip from GitHub and load the extension/ folder from chrome://extensions with Developer mode enabled. Store item ID: mdpnfjjeclibnejfdcfnbclhdhjannac."
+          "answer": "Version 2.0.1 was submitted to the Chrome Web Store on July 31, 2026 and is pending review. Until it is approved, download the source zip from GitHub and load the extension/ folder from chrome://extensions with Developer mode enabled. Store item ID: mdpnfjjeclibnejfdcfnbclhdhjannac."
         },
         {
           "question": "Does Tab X send my tabs to a server?",
@@ -235,7 +237,7 @@
       ],
       "screenshots": [
         {
-          "alt": "Tab X 2.0.0 Chrome new tab dashboard with top sites, grouped open tabs, saved-for-later panel, archived panel, and time",
+          "alt": "Tab X Chrome new tab dashboard with top sites, grouped open tabs, saved-for-later panel, archived panel, and time",
           "caption": "Dashboard — grouped tabs, top sites, saved and archived links, theme controls, and time at a glance"
         }
       ],
