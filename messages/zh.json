@@ -55,39 +55,39 @@
   "apps": {
     "mmh": {
       "name": "MMH",
-      "tagline": "macOS 私人媒体保护工具",
-      "description": "安静、私密的 macOS 应用，保护个人照片、视频与本地文件。",
+      "tagline": "Mac 本地加密保险库",
+      "description": "用密码保护你的私人照片、视频、文件和文件夹。MMH 在 Mac 上完成加密与解密，无需注册账号，也不会将文件上传到服务器。",
       "type": "macOS 隐私工具",
       "category": "隐私",
       "tags": ["加密", "本地优先", "媒体保险库", "无需账号"],
       "homeHighlights": [
-        "保护个人照片与视频的本地保险库",
-        "围绕本地存储设计，不依赖云端",
-        "提供 Apple 芯片与 Intel 两种下载"
+        "用密码保护照片、视频、文件和文件夹",
+        "切换 App、最小化或关闭窗口后自动锁定",
+        "通用版本同时支持 Apple 芯片与 Intel Mac"
       ],
       "metadata": {
-        "macos": "macOS 14 Sonoma 或更高版本",
-        "downloadFormat": ".zip 应用包",
-        "dataLocation": "本地加密保险库文件夹",
-        "networkAccess": "无需云同步或账号",
-        "releaseChannel": "GitHub Releases"
+        "macos": "macOS 12 或更高版本 · Apple 芯片与 Intel",
+        "downloadFormat": "通用版 DMG（3.6 MB）",
+        "dataLocation": "本地加密 .mmhvault 文件包",
+        "networkAccess": "无需账号，不上传服务器或云端同步",
+        "releaseChannel": "直接下载"
       },
       "installNoteTitle": "安装说明",
-      "installNote": "下载后解压，将 MMH.app 拖入「应用程序」文件夹，从启动台打开。首次打开时，macOS 可能要求在「隐私与安全性」中允许运行。",
+      "installNote": "打开 DMG，将 MMH.app 拖入「应用程序」文件夹。当前构建采用临时签名，未经过 Apple 公证；首次打开时，如被 macOS 拦截，请前往「系统设置 → 隐私与安全性」点击「仍要打开」。",
       "installationGuide": "安装指南 →",
       "downloadChoose": "下载 {name} {version} — 请选择 Mac 芯片版本：",
       "comingSoon": "即将推出",
       "features": [
-        "照片与视频仅本地加密，不上传云端",
-        "快速隐藏保险库，保护敏感内容",
-        "从访达拖放导入文件",
-        "无云同步，数据始终留在本机",
-        "为日常使用设计的安静界面"
+        "拖拽导入文件，也可以加密整个文件夹",
+        "解锁后预览照片和视频，并按需导出原文件",
+        "切换到其他 App、最小化或关闭主窗口后，按设定时间自动锁定",
+        "将完整保险库保存为 .mmhvault 文件包，便于备份和迁移",
+        "启用「跨 Mac 解锁」后，可在另一台 Mac 上用同一密码打开复制的保险库"
       ],
       "faq": [
         {
           "question": "应该下载哪个版本？",
-          "answer": "Apple 芯片（M1/M2/M3/M4）或 Intel — 在「关于本机」中查看芯片/处理器。下载对应 .zip，解压后打开 MMH.app。"
+          "answer": "下载通用版 DMG 即可。它支持运行 macOS 12 或更高版本的 Apple 芯片与 Intel Mac。"
         },
         {
           "question": "MMH 会上传我的文件吗？",
@@ -95,7 +95,7 @@
         },
         {
           "question": "支持哪些 macOS 版本？",
-          "answer": "MMH 面向 macOS 14 Sonoma 及更高版本。"
+          "answer": "MMH 支持 macOS 12 或更高版本，以及 Apple 芯片与 Intel Mac。"
         }
       ],
       "screenshotTabs": ["首次设置", "解锁", "主界面"],
@@ -269,7 +269,8 @@
   "download": {
     "appleSilicon": "Apple 芯片",
     "intel": "Intel",
-    "download": "下载"
+    "download": "下载",
+    "appVersion": "下载 {name} {version}"
   },
   "downloadPanel": {
     "eyebrow": "下载",

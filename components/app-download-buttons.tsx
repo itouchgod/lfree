@@ -37,7 +37,10 @@ export function AppDownloadButtons({ app, size = "default" }: AppDownloadButtons
       <Button size={size === "lg" ? "lg" : "default"} asChild>
         <a href={dl.url} target="_blank" rel="noopener noreferrer">
           <Download className="h-4 w-4" />
-          {t("download")} {versionLabel}
+          {t("appVersion", {
+            name: app.name,
+            version: app.latestVersion ?? "",
+          })}
         </a>
       </Button>
     );

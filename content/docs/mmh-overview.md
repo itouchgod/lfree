@@ -1,34 +1,27 @@
 ---
 title: "MMH Overview"
 description: "Download, install and use the MMH macOS privacy utility."
-date: "2026-05-18"
+date: "2026-12-07"
 category: "MMH"
 ---
 
-MMH is a calm macOS privacy app that encrypts and protects your photos, videos and local files — everything stays on your Mac.
+MMH is a local encrypted vault for Mac. Protect private photos, videos, files, and folders with a password. Encryption and decryption happen on your Mac, with no account and no server uploads.
 
 ## Download
 
-Choose the build that matches your Mac:
+[Download MMH 1.0.7](/downloads/MMH-1.0.7-universal.dmg) — universal DMG (3.6 MB) for Apple Silicon and Intel Macs.
 
-| Mac type | Package |
-|----------|---------|
-| **Apple Silicon** (M1 / M2 / M3 / M4) | [MMH-Apple-Silicon.zip](https://github.com/itouchgod/mmh/releases/download/v1.0.0/MMH-Apple-Silicon.zip) |
-| **Intel** | [MMH-Intel.zip](https://github.com/itouchgod/mmh/releases/download/v1.0.0/MMH-Intel.zip) |
-
-If you're not sure which chip you have, check **About This Mac** and look for **Chip** or **Processor**.
+Requires macOS 12 or later.
 
 ## Install
 
-1. Download and unzip the `.zip` file
+1. Download and open the DMG
 2. Drag **MMH.app** into your Applications folder
 3. Open MMH from Launchpad
-4. If macOS blocks the app, go to **System Settings → Privacy & Security** and click **Open Anyway**
+4. This build uses temporary signing and is not Apple-notarized. If macOS blocks it, go to **System Settings → Privacy & Security** and click **Open Anyway**
 
 ## Essentials
 
-- **Local vault** — Encrypt photos, videos and files in a folder you choose
-- **Quick-hide** — Hide sensitive content in one step
-- **Secure notes** — Private notes stored in your vault
-- **Drag & drop** — Import files directly from Finder
-- **System requirements** — macOS **14 Sonoma** or later; Intel Macs should use the Intel build
+- **Encrypt and organize** — Drag in files or encrypt an entire folder, preview photos and videos after unlocking, and export originals when needed
+- **Configurable auto-lock** — Lock after your chosen delay when you switch apps, minimize, or close the main window
+- **Backup and migration** — Keep the vault as a `.mmhvault` package; with Cross-Mac Unlock enabled, open a copied vault on another Mac using the same password

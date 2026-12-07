@@ -55,39 +55,39 @@
   "apps": {
     "mmh": {
       "name": "MMH",
-      "tagline": "Private media protection for macOS",
-      "description": "A private and calm macOS app for protecting personal photos, videos and local files.",
+      "tagline": "A local encrypted vault for Mac",
+      "description": "Protect private photos, videos, files, and folders with a password. MMH encrypts and decrypts everything on your Mac, with no account and no uploads.",
       "type": "macOS Privacy Utility",
       "category": "Privacy",
       "tags": ["Encryption", "Local-first", "Media vault", "No account"],
       "homeHighlights": [
-        "Private vault for personal photos and videos",
-        "Designed around local-only storage",
-        "Two-chip downloads for Apple Silicon and Intel Macs"
+        "Password protection for photos, videos, files, and folders",
+        "Auto-lock after switching apps, minimizing, or closing the window",
+        "Universal build for Apple Silicon and Intel Macs"
       ],
       "metadata": {
-        "macos": "macOS 14 Sonoma or later",
-        "downloadFormat": ".zip app bundle",
-        "dataLocation": "Local encrypted vault folder",
-        "networkAccess": "No cloud sync or account required",
-        "releaseChannel": "GitHub Releases"
+        "macos": "macOS 12 or later · Apple Silicon & Intel",
+        "downloadFormat": "Universal DMG (3.6 MB)",
+        "dataLocation": "Local encrypted .mmhvault package",
+        "networkAccess": "No account, server upload, or cloud sync",
+        "releaseChannel": "Direct download"
       },
       "installNoteTitle": "Install note",
-      "installNote": "After download, unzip the archive, drag MMH.app to Applications, then open from Launchpad. On first launch, macOS may ask you to allow the app in Privacy & Security settings.",
+      "installNote": "Open the DMG and drag MMH.app to Applications. This build uses temporary signing and is not Apple-notarized. If macOS blocks the first launch, open System Settings → Privacy & Security and click Open Anyway.",
       "installationGuide": "Installation guide →",
       "downloadChoose": "Download {name} {version} — choose your Mac chip:",
       "comingSoon": "Coming Soon",
       "features": [
-        "Local-only encryption for photos and videos",
-        "Quick-hide vault for sensitive content",
-        "Drag-and-drop import from Finder",
-        "No cloud sync — your data stays on device",
-        "Minimal UI designed for daily calm use"
+        "Drag in files or encrypt an entire folder",
+        "Preview photos and videos after unlocking, then export originals when needed",
+        "Auto-lock after your chosen delay when you switch apps, minimize, or close the main window",
+        "Save the complete vault as a .mmhvault package for backup and migration",
+        "Enable Cross-Mac Unlock to open a copied vault on another Mac with the same password"
       ],
       "faq": [
         {
           "question": "Which download should I choose?",
-          "answer": "Apple Silicon (M1/M2/M3/M4) or Intel — check About This Mac → Chip / Processor. Download the matching .zip, unzip, and open MMH.app."
+          "answer": "Download the universal DMG. It supports both Apple Silicon and Intel Macs running macOS 12 or later."
         },
         {
           "question": "Does MMH upload my files?",
@@ -95,7 +95,7 @@
         },
         {
           "question": "Which macOS versions are supported?",
-          "answer": "MMH targets macOS 14 Sonoma and later."
+          "answer": "MMH supports macOS 12 or later on Apple Silicon and Intel Macs."
         }
       ],
       "screenshotTabs": ["Setup", "Unlock", "Vault"],
@@ -269,7 +269,8 @@
   "download": {
     "appleSilicon": "Apple Silicon",
     "intel": "Intel",
-    "download": "Download"
+    "download": "Download",
+    "appVersion": "Download {name} {version}"
   },
   "downloadPanel": {
     "eyebrow": "Download",
