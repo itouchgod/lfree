@@ -1,6 +1,6 @@
 "use client";
 
-import { Cpu, Download } from "lucide-react";
+import { Cpu, Download, Puzzle } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { getAppDownloads, type App } from "@/lib/data/apps";
@@ -14,6 +14,7 @@ export function AppDownloadButtons({ app, size = "default" }: AppDownloadButtons
   const t = useTranslations("download");
   const tApp = useTranslations(`apps.${app.slug}`);
   const downloads = getAppDownloads(app);
+  const buttonSize = size === "lg" ? "lg" : "default";
   const versionLabel = app.latestVersion ? `v${app.latestVersion}` : "";
 
   const archLabels: Record<string, string> = {
@@ -22,9 +23,20 @@ export function AppDownloadButtons({ app, size = "default" }: AppDownloadButtons
     universal: t("download"),
   };
 
+  if (app.storeUrl) {
+    return (
+      <Button size={buttonSize} asChild>
+        <a href={app.storeUrl} target="_blank" rel="noopener noreferrer">
+          <Puzzle className="h-4 w-4" aria-hidden />
+          {t("addToChrome")}
+        </a>
+      </Button>
+    );
+  }
+
   if (downloads.length === 0) {
     return (
-      <Button size={size === "lg" ? "lg" : "default"} disabled>
+      <Button size={buttonSize} disabled>
         <Download className="h-4 w-4" />
         {tApp("comingSoon")}
       </Button>
@@ -35,7 +47,7 @@ export function AppDownloadButtons({ app, size = "default" }: AppDownloadButtons
     const [dl] = downloads;
     const localDownload = dl.url.startsWith("/downloads/");
     return (
-      <Button size={size === "lg" ? "lg" : "default"} asChild>
+      <Button size={buttonSize} asChild>
         <a
           href={dl.url}
           download={localDownload || undefined}
@@ -59,7 +71,7 @@ export function AppDownloadButtons({ app, size = "default" }: AppDownloadButtons
       </p>
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         {downloads.map((dl) => (
-          <Button key={dl.arch} size={size === "lg" ? "lg" : "default"} asChild>
+          <Button key={dl.arch} size={buttonSize} asChild>
             <a href={dl.url} target="_blank" rel="noopener noreferrer">
               <Cpu className="h-4 w-4" />
               {archLabels[dl.arch] ?? dl.label}

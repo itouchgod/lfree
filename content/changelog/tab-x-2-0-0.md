@@ -23,7 +23,7 @@ Tab X 2.0.0 is a larger dashboard upgrade for tab-heavy Chrome sessions.
 - Refines Saved for later and Archived so adding, archiving, and deleting records feels smoother
 - Moves Saved for later and Archived records into `chrome.storage.sync`, storing only `url`, `title`, and `timestamp`
 - Migrates old local `deferred` records into sync storage once
-- Notes the Chrome Web Store submission: version 2.0.0, item ID `mdpnfjjeclibnejfdcfnbclhdhjannac`, currently pending review
+- Version 2.0.0 was submitted to the Chrome Web Store at the time of this release
 
 ## Install
 

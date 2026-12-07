@@ -258,8 +258,8 @@
     },
     "tab-x": {
       "name": "Tab X",
-      "tagline": "Calm Chrome dashboard for tabs, shortcuts, and time",
-      "description": "A local Chrome Manifest V3 extension that replaces the new tab page with an Apple-inspired dashboard for open tabs, top sites, saved links, archived pages, adaptive themes, and time.",
+      "tagline": "Group tabs and close duplicates from your Chrome new tab page",
+      "description": "Tab X turns Chrome’s new tab page into a local dashboard for organizing open tabs, closing duplicates, opening favorite sites, and saving tabs for later. Install it from the Chrome Web Store.",
       "type": "Chrome New Tab Extension",
       "category": "Browser Productivity",
       "tags": ["Chrome extension", "New tab", "Tab manager", "Chrome sync"],
@@ -270,13 +270,13 @@
       ],
       "metadata": {
         "macos": "Google Chrome with Manifest V3 support",
-        "downloadFormat": "Source zip / unpacked extension",
+        "downloadFormat": "Chrome Web Store extension",
         "dataLocation": "Chrome storage: sync for saved/archive records, local for shortcuts and preferences",
         "networkAccess": "Google search suggestions; no Tab X server, app account, npm, or database",
-        "releaseChannel": "GitHub source; Chrome Web Store pending review"
+        "releaseChannel": "Chrome Web Store"
       },
       "installNoteTitle": "Install note",
-      "installNote": "Download and unzip the source archive, open chrome://extensions, enable Developer mode, click Load unpacked, then select the extension/ folder. Open a new tab to start using Tab X.",
+      "installNote": "Open the Chrome Web Store listing in Chrome, select Add to Chrome, then confirm Add extension. Open a new tab to start using Tab X.",
       "installationGuide": "Installation guide →",
       "downloadChoose": "Download {name} {version}:",
       "comingSoon": "Coming Soon",
@@ -285,6 +285,7 @@
         "Shows Ganzhi time, a natural-language word clock, and an open-tab count badge",
         "Offers live Google search suggestions with keyboard and pointer navigation",
         "Groups open tabs by main domain, homepages, and localhost ports with expandable lists",
+        "Finds and closes duplicate tabs in one click",
         "Sorts open tab groups by most tabs, domain name, or recent activity",
         "Shows top sites, manual shortcuts, drag-to-save shortcuts, and hidden automatic shortcuts",
         "Saves tabs for later and archives completed items with chrome.storage.sync",
@@ -296,7 +297,7 @@
       "faq": [
         {
           "question": "Is Tab X on the Chrome Web Store?",
-          "answer": "Version 2.0.1 was submitted to the Chrome Web Store on July 31, 2026 and is pending review. Until it is approved, download the source zip from GitHub and load the extension/ folder from chrome://extensions with Developer mode enabled. Store item ID: mdpnfjjeclibnejfdcfnbclhdhjannac."
+          "answer": "Yes. Tab X 2.0.1 is available from the Chrome Web Store. The Add to Chrome button opens the official listing."
         },
         {
           "question": "Does Tab X send my tabs to a server?",
@@ -315,7 +316,7 @@
       ],
       "screenshotTabs": ["Dashboard"],
       "ctaTitle": "Want to try Tab X?",
-      "ctaDescription": "Load the unpacked extension from GitHub or email us with feedback."
+      "ctaDescription": "Install Tab X from the Chrome Web Store or email us with feedback."
     }
   },
   "appDetail": {
@@ -339,6 +340,7 @@
     "channel": "Release"
   },
   "download": {
+    "addToChrome": "Add to Chrome",
     "appleSilicon": "Apple Silicon",
     "intel": "Intel",
     "download": "Download",

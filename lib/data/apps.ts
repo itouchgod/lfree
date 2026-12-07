@@ -37,6 +37,7 @@ export interface App {
   /** @deprecated Prefer `downloads` for multi-arch macOS builds */
   downloadUrl?: string;
   downloads?: AppDownload[];
+  storeUrl?: string;
   latestVersion?: string;
   releasedAt?: string;
   updatedAt?: string;
@@ -297,9 +298,9 @@ export const apps: App[] = [
     slug: "tab-x",
     name: "Tab X",
     iconSrc: "/apps/icons/tab-x.png",
-    tagline: "Calm Chrome dashboard for tabs, shortcuts, and time",
+    tagline: "Group tabs and close duplicates from your Chrome new tab page",
     description:
-      "A local Chrome Manifest V3 extension that replaces the new tab page with an Apple-inspired dashboard for open tabs, top sites, saved links, archived pages, adaptive themes, and time.",
+      "Tab X turns Chrome’s new tab page into a local dashboard for organizing open tabs, closing duplicates, opening favorite sites, and saving tabs for later. Install it from the Chrome Web Store.",
     type: "Chrome New Tab Extension",
     category: "Browser Productivity",
     tags: ["Chrome extension", "New tab", "Tab manager", "Chrome sync"],
@@ -308,19 +309,20 @@ export const apps: App[] = [
     published: true,
     latestVersion: "2.0.1",
     releasedAt: "2026-06-16",
-    updatedAt: "2026-07-31",
+    updatedAt: "2026-08-01",
     macos: "Google Chrome with Manifest V3 support",
-    downloadFormat: "Source zip / unpacked extension",
+    downloadFormat: "Chrome Web Store extension",
     dataLocation: "Chrome storage: sync for saved/archive records, local for shortcuts and preferences",
     networkAccess: "Google search suggestions; no Tab X server, app account, npm, or database",
-    releaseChannel: "GitHub source; Chrome Web Store pending review",
+    releaseChannel: "Chrome Web Store",
     repositoryUrl: "https://github.com/itouchgod/tab-x",
-    downloadUrl: "https://github.com/itouchgod/tab-x/archive/refs/heads/main.zip",
+    storeUrl: "https://chromewebstore.google.com/detail/tab-x/mdpnfjjeclibnejfdcfnbclhdhjannac",
     features: [
       "Replaces Chrome's new tab page with an Apple-inspired local dashboard",
       "Shows Ganzhi time, a natural-language word clock, and an open-tab count badge",
       "Offers live Google search suggestions with keyboard and pointer navigation",
       "Groups open tabs by main domain, homepages, and localhost ports with expandable lists",
+      "Finds and closes duplicate tabs in one click",
       "Sorts open tab groups by most tabs, domain name, or recent activity",
       "Shows top sites, manual shortcuts, drag-to-save shortcuts, and hidden automatic shortcuts",
       "Saves tabs for later and archives completed items with chrome.storage.sync",
@@ -338,7 +340,7 @@ export const apps: App[] = [
       {
         question: "Is Tab X on the Chrome Web Store?",
         answer:
-          "Version 2.0.1 was submitted to the Chrome Web Store on July 31, 2026 and is pending review. Until it is approved, download the source zip from GitHub and load the extension/ folder from chrome://extensions with Developer mode enabled. Store item ID: mdpnfjjeclibnejfdcfnbclhdhjannac.",
+          "Yes. Open the Chrome Web Store listing, select Add to Chrome, then confirm Add extension. Open a new tab to start using Tab X.",
       },
       {
         question: "Does Tab X send my tabs to a server?",
@@ -439,5 +441,5 @@ export function getAppDownloads(app: App): AppDownload[] {
 }
 
 export function canDownloadApp(app: App): boolean {
-  return app.status === "Released" && getAppDownloads(app).length > 0;
+  return app.status === "Released" && Boolean(app.storeUrl || getAppDownloads(app).length);
 }

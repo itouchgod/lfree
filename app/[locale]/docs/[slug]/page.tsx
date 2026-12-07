@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, Download } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { AppDownloadButtons } from "@/components/app-download-buttons";
 import { MarkdownContent } from "@/components/markdown-content";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
@@ -63,14 +64,16 @@ export default async function DocDetailPage({ params }: Props) {
           <p className="mt-3 text-base leading-relaxed text-muted-foreground md:text-lg">
             {doc.frontmatter.description}
           </p>
-          {app && (
+          {app?.storeUrl ? (
+            <div className="mt-5"><AppDownloadButtons app={app} /></div>
+          ) : app ? (
             <Button className="mt-5" size="sm" asChild>
               <Link href={`/apps/${app.slug}`}>
                 <Download className="h-4 w-4" />
                 {tNav("download")} {app.name}
               </Link>
             </Button>
-          )}
+          ) : null}
         </div>
       </div>
 

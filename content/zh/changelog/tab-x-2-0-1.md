@@ -25,4 +25,4 @@ Tab X 2.0.1 让搜索更快捷，并更新了扩展的视觉标识。
 
 ## 安装
 
-从 GitHub 下载最新源码 zip，解压后在 `chrome://extensions` 开启开发者模式，然后重新加载或加载其中的 `extension/` 文件夹。
+用 Chrome 打开 [Tab X 商店页面](https://chromewebstore.google.com/detail/tab-x/mdpnfjjeclibnejfdcfnbclhdhjannac)，点击 **添加至 Chrome**。

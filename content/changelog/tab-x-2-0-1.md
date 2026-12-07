@@ -25,4 +25,4 @@ Search-box text is sent to Google's suggestion service while typing. Tab X still
 
 ## Install
 
-Download the latest source zip from GitHub, unzip it, enable Developer mode in `chrome://extensions`, then reload or load the `extension/` folder as an unpacked extension.
+Open the [Tab X listing in the Chrome Web Store](https://chromewebstore.google.com/detail/tab-x/mdpnfjjeclibnejfdcfnbclhdhjannac) in Chrome, then select **Add to Chrome**.

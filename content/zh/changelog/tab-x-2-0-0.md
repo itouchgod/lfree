@@ -23,7 +23,7 @@ Tab X 2.0.0 是一次面向标签较多浏览场景的仪表盘升级。
 - 优化稍后再看与 Archived，保存、归档、删除记录时交互更平滑
 - 稍后再看与 Archived 改用 `chrome.storage.sync`，只保存 `url`、`title` 和 `timestamp`
 - 旧版 local `deferred` 记录会一次性迁移到同步存储
-- 补充 Chrome Web Store 提交状态：2.0.0，item ID `mdpnfjjeclibnejfdcfnbclhdhjannac`，当前等待审核
+- 2.0.0 发布时已提交至 Chrome 应用商店
 
 ## 安装
 

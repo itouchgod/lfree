@@ -258,8 +258,8 @@
     },
     "tab-x": {
       "name": "Tab X",
-      "tagline": "管理标签、快捷入口和时间的安静 Chrome 仪表盘",
-      "description": "本地运行的 Chrome Manifest V3 扩展，会替换新标签页，提供 Apple 风格的打开标签分组、常用站点、稍后再看、已归档页面、自适应主题和时间信息。",
+      "tagline": "在 Chrome 新标签页按网站分组，一键关闭重复标签",
+      "description": "Tab X 把 Chrome 新标签页变成一个本地工作台，帮你整理打开的标签、清理重复页面、打开常用网站，或把标签存到稍后再看。现可从 Chrome 应用商店安装。",
       "type": "Chrome 新标签页扩展",
       "category": "浏览器效率",
       "tags": ["Chrome 扩展", "新标签页", "标签管理", "Chrome 同步"],
@@ -270,13 +270,13 @@
       ],
       "metadata": {
         "macos": "支持 Manifest V3 的 Google Chrome",
-        "downloadFormat": "源码 zip / 未打包扩展",
+        "downloadFormat": "Chrome 应用商店扩展",
         "dataLocation": "Chrome 存储：稍后再看/归档使用 sync，快捷入口和偏好使用 local",
         "networkAccess": "Google 搜索联想；无需 Tab X 服务器、应用账号、npm 或数据库",
-        "releaseChannel": "GitHub 源码；Chrome Web Store 待审核"
+        "releaseChannel": "Chrome 应用商店"
       },
       "installNoteTitle": "安装说明",
-      "installNote": "下载并解压源码压缩包，打开 chrome://extensions，启用「开发者模式」，点击「加载已解压的扩展程序」，选择其中的 extension/ 文件夹。打开新标签页即可使用 Tab X。",
+      "installNote": "用 Chrome 打开应用商店页面，点击「添加至 Chrome」，再确认「添加扩展程序」。安装后打开一个新标签页，即可使用 Tab X。",
       "installationGuide": "安装指南 →",
       "downloadChoose": "下载 {name} {version}：",
       "comingSoon": "即将推出",
@@ -285,6 +285,7 @@
         "展示干支时间、英文自然语言时钟和打开标签数量徽标",
         "提供 Google 实时搜索联想，支持键盘和鼠标操作",
         "按主域名、首页类标签和 localhost 端口分组，并支持展开更多标签",
+        "识别重复打开的标签页，并支持一键关闭重复项",
         "可按标签数量、域名 A-Z 或最近活跃排序",
         "展示 Top sites、手动快捷入口、拖拽保存入口和隐藏自动入口",
         "可将标签保存到稍后再看，完成后通过 chrome.storage.sync 归档",
@@ -296,7 +297,7 @@
       "faq": [
         {
           "question": "Tab X 已上架 Chrome Web Store 吗？",
-          "answer": "2.0.1 已于 2026-07-31 提交到 Chrome Web Store，当前正在等待审核。审核通过前，可从 GitHub 下载源码 zip，解压后在 chrome://extensions 中开启开发者模式并加载 extension/ 文件夹。商店 item ID：mdpnfjjeclibnejfdcfnbclhdhjannac。"
+          "answer": "已上架。点击「添加至 Chrome」可打开官方商店页面，安装 Tab X 2.0.1。"
         },
         {
           "question": "Tab X 会把我的标签发送到服务器吗？",
@@ -315,7 +316,7 @@
       ],
       "screenshotTabs": ["仪表盘"],
       "ctaTitle": "想试试 Tab X？",
-      "ctaDescription": "可以从 GitHub 加载未打包扩展，或邮件反馈使用体验。"
+      "ctaDescription": "可以从 Chrome 应用商店安装 Tab X，或邮件反馈使用体验。"
     }
   },
   "appDetail": {
@@ -339,6 +340,7 @@
     "channel": "发布"
   },
   "download": {
+    "addToChrome": "添加至 Chrome",
     "appleSilicon": "Apple 芯片",
     "intel": "Intel",
     "download": "下载",

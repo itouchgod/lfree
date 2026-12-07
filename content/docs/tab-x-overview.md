@@ -1,41 +1,19 @@
 ---
 title: "Tab X Overview"
-description: "Download, load, and use the Tab X Chrome new tab extension."
-date: "2026-07-31"
+description: "Install Tab X from the Chrome Web Store and learn how to organize your open tabs."
+date: "2026-12-07"
 category: "Tab X"
 ---
 
 Tab X is a local Chrome Manifest V3 extension that replaces the default new tab page with an Apple-inspired dashboard for tabs, shortcuts, saved-for-later links, archived pages, adaptive themes, and time.
 
-## Download
+## Install from the Chrome Web Store
 
-Tab X 2.0.1 is currently distributed through GitHub source.
+1. Open [Tab X in the Chrome Web Store](https://chromewebstore.google.com/detail/tab-x/mdpnfjjeclibnejfdcfnbclhdhjannac) in Chrome.
+2. Click **Add to Chrome**, then confirm **Add extension**.
+3. Open a new tab to start using Tab X.
 
-| Package | Link |
-|---------|------|
-| **Source zip** | [tab-x main.zip](https://github.com/itouchgod/tab-x/archive/refs/heads/main.zip) |
-| **Repository** | [github.com/itouchgod/tab-x](https://github.com/itouchgod/tab-x) |
-
-## Chrome Web Store status
-
-- Current submitted version: **2.0.1**
-- Chrome Web Store item ID: `mdpnfjjeclibnejfdcfnbclhdhjannac`
-- Submission date: July 31, 2026
-- Current store status: **Pending review**
-- Publication mode: publish automatically after review approval
-
-Until the store listing is approved, use the GitHub source zip and manual loading steps below.
-
-## Install
-
-1. Download and unzip the source archive
-2. Open Chrome and go to `chrome://extensions`
-3. Enable **Developer mode**
-4. Click **Load unpacked**
-5. Select the `extension/` folder from the unzipped Tab X source
-6. Open a new tab
-
-If you already loaded Tab X before, click **Reload** on the extension card after updating the files.
+You can also browse the [source on GitHub](https://github.com/itouchgod/tab-x).
 
 ## Essentials
 
@@ -43,6 +21,7 @@ If you already loaded Tab X before, click **Reload** on the extension card after
 - **Ganzhi and word clock** — Shows Ganzhi time, natural-language English time, and an open-tab count badge
 - **Live search suggestions** — Shows up to eight Google suggestions with keyboard and pointer navigation
 - **Grouped tabs** — Organizes open tabs by main domain, special homepages, and localhost ports
+- **Duplicate cleanup** — Finds repeated tabs and closes the extra copies in one click
 - **Sorting and expansion** — Sorts by most tabs, domain name, or recent activity, and expands large groups after the first 8 tabs
 - **Top sites** — Shows Chrome top sites, history fallback shortcuts, manual shortcuts, and drag-to-save shortcuts
 - **Saved and archived** — Stores selected tabs for later, then moves completed items into an Archived accordion
@@ -71,7 +50,7 @@ Tab X does not run a Tab X server and does not require an app account, Node.js, 
 | Sound | Web Audio API |
 | Confetti | DOM/CSS animation |
 
-Use Google Chrome with Manifest V3 support, and enable Developer mode for manual loading.
+Requires Google Chrome with Manifest V3 support.
 
 ## What changed in 2.0.1
 
@@ -79,7 +58,6 @@ Use Google Chrome with Manifest V3 support, and enable Developer mode for manual
 - Supports keyboard navigation with the arrow keys, Enter, and Escape, plus pointer selection
 - Adds the `suggestqueries.google.com` host permission; search-box text is sent to Google's suggestion service while typing
 - Replaces the extension icon and new tab favicon with the new hexagon-cube Tab X logo
-- Updates the extension description and Chrome Web Store submission to version 2.0.1
 
 ## What changed in 2.0.0
 

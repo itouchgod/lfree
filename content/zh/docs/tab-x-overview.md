@@ -1,41 +1,19 @@
 ---
 title: "Tab X 使用说明"
-description: "下载、加载与使用 Tab X Chrome 新标签页扩展。"
-date: "2026-07-31"
+description: "从 Chrome 应用商店安装 Tab X，并了解如何整理打开的标签页。"
+date: "2026-12-07"
 category: "Tab X"
 ---
 
 Tab X 是一个本地运行的 Chrome Manifest V3 扩展，会替换默认新标签页，提供 Apple 风格的标签分组、快捷入口、稍后再看、已归档页面、自适应主题和时间信息。
 
-## 下载
+## 从 Chrome 应用商店安装
 
-Tab X 2.0.1 目前通过 GitHub 源码分发。
+1. 用 Chrome 打开 [Tab X 商店页面](https://chromewebstore.google.com/detail/tab-x/mdpnfjjeclibnejfdcfnbclhdhjannac)。
+2. 点击 **添加至 Chrome**，再确认 **添加扩展程序**。
+3. 打开一个新标签页，即可使用 Tab X。
 
-| 包 | 链接 |
-|----|------|
-| **源码 zip** | [tab-x main.zip](https://github.com/itouchgod/tab-x/archive/refs/heads/main.zip) |
-| **仓库** | [github.com/itouchgod/tab-x](https://github.com/itouchgod/tab-x) |
-
-## Chrome Web Store 状态
-
-- 当前提交版本：**2.0.1**
-- Chrome Web Store item ID：`mdpnfjjeclibnejfdcfnbclhdhjannac`
-- 提交日期：2026-07-31
-- 当前商店状态：**Pending review**
-- 发布方式：审核通过后自动发布
-
-在商店审核通过前，可使用 GitHub 源码 zip 和下面的手动加载步骤。
-
-## 安装
-
-1. 下载并解压源码压缩包
-2. 打开 Chrome，进入 `chrome://extensions`
-3. 开启 **Developer mode / 开发者模式**
-4. 点击 **Load unpacked / 加载已解压的扩展程序**
-5. 选择解压后的 Tab X 源码中的 `extension/` 文件夹
-6. 打开一个新标签页
-
-如果之前已经加载过 Tab X，更新文件后在扩展卡片上点击 **Reload / 重新加载** 即可。
+也可以在 [GitHub](https://github.com/itouchgod/tab-x) 查看源码。
 
 ## 重点说明
 
@@ -43,6 +21,7 @@ Tab X 2.0.1 目前通过 GitHub 源码分发。
 - **干支时钟与英文时钟** — 展示干支时间、英文自然语言时钟和打开标签数量徽标
 - **实时搜索联想** — 最多展示 8 条 Google 搜索建议，支持键盘和鼠标操作
 - **标签分组** — 按主域名、首页类标签和 localhost 端口整理打开的标签
+- **清理重复标签** — 找出重复打开的页面，一键关闭重复项
 - **排序与展开** — 可按标签数量、域名 A-Z 或最近活跃排序，大分组默认显示前 8 个并可展开
 - **常用站点** — 展示 Chrome Top sites、历史回退入口、手动快捷入口和拖拽保存入口
 - **稍后再看与归档** — 关闭标签前可保存到本地清单，完成后进入 Archived 手风琴面板
@@ -71,7 +50,7 @@ Tab X 不运行 Tab X 服务器，也不需要应用账号、Node.js、npm 或�
 | 声音 | Web Audio API |
 | 礼花动画 | DOM/CSS animation |
 
-支持 Manifest V3 的 Google Chrome，且手动加载时需要开启开发者模式。
+需要支持 Manifest V3 的 Google Chrome。
 
 ## 2.0.1 更新重点
 
@@ -79,7 +58,6 @@ Tab X 不运行 Tab X 服务器，也不需要应用账号、Node.js、npm 或�
 - 支持方向键、Enter、Escape 以及鼠标选择搜索建议
 - 新增 `suggestqueries.google.com` 主机权限；输入搜索框的文字会在键入时发送给 Google 联想服务
 - 扩展图标和新标签页 favicon 更新为新的六边形立方体 Tab X Logo
-- 更新扩展描述，并将 Chrome Web Store 提交版本升级至 2.0.1
 
 ## 2.0.0 更新重点
 

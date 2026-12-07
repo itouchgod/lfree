@@ -37,8 +37,8 @@ function FeaturedSlide({ app, summary, detailsLabel, downloadLabel }: {
       <div className="col-span-2 row-start-2 self-start sm:col-span-1">
         <p className="max-w-xl leading-relaxed text-secondary-foreground sm:text-lg">{summary}</p>
         <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-5 sm:gap-y-3">
-          {downloads.length === 1 && <AppDownloadButtons app={app} />}
-          {downloads.length > 1 && (
+          {(app.storeUrl || downloads.length === 1) && <AppDownloadButtons app={app} />}
+          {!app.storeUrl && downloads.length > 1 && (
             <Button asChild>
               <Link href={`${href}#download`}>
                 <Download className="size-4" aria-hidden />
