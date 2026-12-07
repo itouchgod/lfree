@@ -1,6 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AppBrowser } from "@/components/app-browser";
-import { FeaturedApp } from "@/components/featured-app";
+import { FeaturedApps } from "@/components/featured-app";
 import { PageHeader } from "@/components/page-header";
 import {
   getLocalizedPublishedApps,
@@ -27,13 +27,12 @@ export default async function AppsPage({ params }: Props) {
     getTranslations("appsPage"),
     getTranslations("status"),
   ]);
-  const featured = apps.find((app) => app.slug === "macclean");
 
   return (
     <>
       <PageHeader title={tApps("title")} description={tApps("description")} />
       <section className="container space-y-6 pb-12 sm:space-y-7 sm:pb-16">
-        {featured && <FeaturedApp app={featured} />}
+        <FeaturedApps apps={apps} />
         <AppBrowser
           apps={apps}
           labels={{

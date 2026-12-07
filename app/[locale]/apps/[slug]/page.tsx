@@ -81,7 +81,7 @@ export default async function AppDetailPage({ params }: Props) {
             </div>
             <p className="max-w-xl leading-relaxed text-muted-foreground">{app.description}</p>
             <div className="flex flex-col gap-3 pt-1">
-              <div className="flex"><AppDownloadButtons app={app} /></div>
+              <div id="download" className="flex scroll-mt-20"><AppDownloadButtons app={app} /></div>
               <div className="flex flex-wrap gap-2">
                 <Button variant="outline" asChild>
                   <Link href={`/docs/${docSlug}`}>

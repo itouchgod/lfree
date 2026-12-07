@@ -46,6 +46,7 @@
     "description": "Local-first tools built for macOS and Chrome.",
     "featuredSummary": "Uninstall apps, clear leftover files, and review startup items and extensions.",
     "details": "View details",
+    "chooseDownload": "Choose download",
     "searchPlaceholder": "Search apps",
     "allCategories": "All categories",
     "allStatuses": "All statuses",
@@ -55,6 +56,15 @@
     "showing": "Showing",
     "result": "result",
     "results": "results"
+  },
+  "appPreview": {
+    "label": "Featured apps",
+    "choose": "Choose an app to preview",
+    "show": "Preview {name}",
+    "previous": "Previous app",
+    "next": "Next app",
+    "pause": "Pause app rotation",
+    "play": "Play app rotation"
   },
   "apps": {
     "macclean": {

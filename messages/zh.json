@@ -46,6 +46,7 @@
     "description": "为 macOS 与 Chrome 打造的本地优先应用。",
     "featuredSummary": "卸载应用、清理残留文件，检查启动项和扩展。",
     "details": "查看详情",
+    "chooseDownload": "选择下载版本",
     "searchPlaceholder": "搜索应用",
     "allCategories": "全部类型",
     "allStatuses": "全部状态",
@@ -55,6 +56,15 @@
     "showing": "显示",
     "result": "个结果",
     "results": "个结果"
+  },
+  "appPreview": {
+    "label": "应用预览",
+    "choose": "选择要预览的应用",
+    "show": "预览 {name}",
+    "previous": "上一款应用",
+    "next": "下一款应用",
+    "pause": "暂停自动轮播",
+    "play": "开启自动轮播"
   },
   "apps": {
     "macclean": {
