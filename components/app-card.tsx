@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { AppIcon } from "@/components/app-icon";
 import { Badge, statusToBadgeVariant } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
@@ -16,9 +17,7 @@ export function AppCard({ app, statusLabel, actionLabel }: AppCardProps) {
       <Card className="h-full transition-all duration-300 hover:border-primary/30 hover:bg-card hover:shadow-glow">
         <CardHeader className="p-4 pb-3">
           <div className="flex items-start justify-between gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-sm font-semibold text-primary ring-1 ring-primary/20">
-              {app.name.charAt(0)}
-            </div>
+            <AppIcon app={app} size={40} className="rounded-[22%]" />
             <ArrowUpRight className="h-4 w-4 text-muted-foreground opacity-0 transition-all group-hover:opacity-100 group-hover:text-primary" />
           </div>
           <CardTitle className="mt-3 text-base">{app.name}</CardTitle>

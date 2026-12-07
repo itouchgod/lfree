@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowRight, BookOpen, Download } from "lucide-react";
+import { AppIcon } from "@/components/app-icon";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import {
@@ -52,11 +53,14 @@ export default async function HomePage({ params }: Props) {
             <Link
               key={app.slug}
               href={`/apps/${app.slug}`}
-              className="group grid gap-2 border-b border-border/50 py-5 transition-colors hover:border-primary/40 md:grid-cols-[180px_minmax(0,1fr)_auto] md:items-center"
+              className="group grid gap-3 border-b border-border/50 py-5 transition-colors hover:border-primary/40 md:grid-cols-[220px_minmax(0,1fr)_auto] md:items-center"
             >
-              <div>
-                <h2 className="font-semibold">{app.name}</h2>
-                <p className="mt-1 text-xs text-muted-foreground">{app.type}</p>
+              <div className="flex items-center gap-3">
+                <AppIcon app={app} size={44} className="rounded-[22%]" />
+                <div>
+                  <h2 className="font-semibold">{app.name}</h2>
+                  <p className="mt-1 text-xs text-muted-foreground">{app.type}</p>
+                </div>
               </div>
               <p className="text-sm leading-relaxed text-muted-foreground">
                 {app.tagline}

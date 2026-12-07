@@ -24,6 +24,7 @@ export interface AppScreenshot {
 export interface App {
   slug: string;
   name: string;
+  iconSrc?: string;
   tagline: string;
   description: string;
   type: string;
@@ -56,8 +57,83 @@ export interface App {
 
 export const apps: App[] = [
   {
+    slug: "macclean",
+    name: "MacClean",
+    iconSrc: "/apps/icons/macclean.png",
+    tagline: "Native macOS cleanup and app uninstaller",
+    description:
+      "A lightweight native macOS utility for fully uninstalling apps, finding leftovers, clearing caches and old installers, and reviewing startup items, extensions, and default file associations.",
+    type: "macOS Cleanup Utility",
+    category: "Utilities",
+    tags: [
+      "Mac cleanup",
+      "macOS cleanup",
+      "App uninstaller",
+      "App leftover cleanup",
+      "Cache cleanup",
+      "Startup item management",
+      "Apple Silicon",
+      "Free Mac software",
+    ],
+    status: "Released",
+    featured: true,
+    published: true,
+    updatedAt: "2026-12-07",
+    macos: "macOS 12 Monterey or later · Apple Silicon & Intel",
+    downloadFormat: "Universal DMG (3.00 MB)",
+    dataLocation: "Scans local files; disabled launch items stay in your user Library",
+    networkAccess: "No account or network service required",
+    releaseChannel: "Direct download",
+    downloads: [
+      {
+        label: "Universal",
+        arch: "universal",
+        url: "/downloads/MacClean-universal.dmg",
+      },
+    ],
+    features: [
+      "Completely uninstall apps together with related service files",
+      "Find caches, preferences, containers, and saved state left by removed apps",
+      "Clear user caches, logs, and old DMG, PKG, and XIP installers",
+      "Find macOS installer applications",
+      "Review user launch agents, system launch agents, and launch daemons",
+      "Stop and safely disable user launch agents with a recoverable backup",
+      "Inspect browser extensions, screen savers, preference panes, and system extensions",
+      "Check and change the default app for a selected file type",
+      "Show each result's path, disk usage, and protection status, with quick Finder access",
+    ],
+    homeHighlights: [
+      "Complete app removal with related caches, preferences, containers, and launch agents",
+      "Conservative cleanup that moves files to Trash only after confirmation",
+      "Universal native build for Apple Silicon and Intel Macs",
+    ],
+    faq: [
+      {
+        question: "Does MacClean permanently delete files?",
+        answer:
+          "No. Every removal requires confirmation, and selected files are moved to Trash so they can be restored before Trash is emptied.",
+      },
+      {
+        question: "Will MacClean modify protected system files?",
+        answer:
+          "No. It does not operate on protected system directories such as /System, /usr, or /bin. Items that require administrator access are shown for review but are not silently changed.",
+      },
+      {
+        question: "Which Macs are supported?",
+        answer:
+          "The universal build supports Apple Silicon and Intel Macs running macOS 12 Monterey or later.",
+      },
+      {
+        question: "What if macOS cannot verify the developer?",
+        answer:
+          "This build uses temporary signing and is not Apple-notarized. Open System Settings → Privacy & Security and choose Open Anyway after the first blocked launch.",
+      },
+    ],
+  },
+  {
     slug: "mmh",
     name: "MMH",
+    iconSrc: "/apps/icons/mmh.png",
     tagline: "A local encrypted vault for Mac",
     description:
       "Protect private photos, videos, files, and folders with a password. MMH encrypts and decrypts everything on your Mac, with no account and no uploads.",
@@ -132,6 +208,7 @@ export const apps: App[] = [
   {
     slug: "filenest",
     name: "FileNest",
+    iconSrc: "/apps/icons/filenest.png",
     tagline: "Collect, tag, and open your favorite folders on macOS",
     description:
       "A lightweight macOS desktop tool to manage and quickly access frequently used folders. Drag folders in, add tags and favorites, search, and open them in Finder from the app window or menu bar.",
@@ -219,6 +296,7 @@ export const apps: App[] = [
   {
     slug: "tab-x",
     name: "Tab X",
+    iconSrc: "/apps/icons/tab-x.png",
     tagline: "Calm Chrome dashboard for tabs, shortcuts, and time",
     description:
       "A local Chrome Manifest V3 extension that replaces the new tab page with an Apple-inspired dashboard for open tabs, top sites, saved links, archived pages, adaptive themes, and time.",

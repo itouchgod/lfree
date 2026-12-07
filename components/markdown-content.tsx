@@ -35,12 +35,18 @@ const components: Components = {
   ),
   a: ({ href, children }) => {
     const isExternal = href?.startsWith("http");
+    const isDownload = href?.startsWith("/downloads/");
     const className =
       "font-medium text-primary underline-offset-4 transition-colors hover:underline";
 
-    if (isExternal) {
+    if (isExternal || isDownload) {
       return (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+        <a
+          href={href}
+          target={isExternal ? "_blank" : undefined}
+          rel={isExternal ? "noopener noreferrer" : undefined}
+          className={className}
+        >
           {children}
         </a>
       );

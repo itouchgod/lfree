@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteTitle": "LFree — itouchgod 的本地优先应用",
-    "siteDescription": "MMH、FileNest 与 Tab X — 本地优先工具：私人媒体保护、常用文件夹快速访问与更安静的浏览器标签页。"
+    "siteDescription": "MacClean、MMH、FileNest 与 Tab X — 面向 macOS 与浏览器的实用本地优先工具。"
   },
   "nav": {
     "apps": "应用",
@@ -53,6 +53,64 @@
     "results": "个结果"
   },
   "apps": {
+    "macclean": {
+      "name": "MacClean",
+      "tagline": "原生 macOS 清理与应用卸载工具",
+      "description": "轻量、原生的 macOS 系统工具，可完整卸载应用、查找残留文件、清理缓存与旧安装包，并检查启动项目、扩展组件和文件默认打开方式。",
+      "type": "macOS 清理工具",
+      "category": "系统工具",
+      "tags": ["Mac 清理工具", "macOS 清理", "Mac 应用卸载", "应用残留清理", "缓存清理", "启动项管理", "Apple Silicon", "Mac 免费软件"],
+      "homeHighlights": [
+        "完整移除应用及关联缓存、偏好设置、容器和启动代理",
+        "所有清理均需确认，文件只移入废纸篓",
+        "原生通用版本支持 Apple 芯片与 Intel Mac"
+      ],
+      "metadata": {
+        "macos": "macOS 12 Monterey 或更高版本 · Apple 芯片与 Intel",
+        "downloadFormat": "通用版 DMG（3.00 MB）",
+        "dataLocation": "扫描本地文件；禁用的启动项保存在用户资料库中",
+        "networkAccess": "无需账号或网络服务",
+        "releaseChannel": "直接下载"
+      },
+      "installNoteTitle": "安装说明",
+      "installNote": "打开 MacClean-universal.dmg，将 MacClean.app 拖入「应用程序」文件夹。当前构建采用临时签名，未经过 Apple 公证；首次打开时，如被 macOS 拦截，请前往「系统设置 → 隐私与安全性」点击「仍要打开」。",
+      "installationGuide": "安装指南 →",
+      "downloadChoose": "下载 {name} {version}：",
+      "comingSoon": "即将推出",
+      "features": [
+        "完整卸载应用及其关联服务文件",
+        "扫描已删除应用留下的缓存、偏好设置、容器和保存状态",
+        "清理用户缓存、日志及旧的 DMG、PKG、XIP 安装文件",
+        "查找 macOS 安装程序",
+        "检查用户启动代理、系统启动代理和守护程序",
+        "停止并安全禁用用户启动代理，同时保留可恢复备份",
+        "检查浏览器扩展、屏幕保护程序、偏好设置面板及系统扩展",
+        "查询并修改指定文件类型的默认打开应用",
+        "显示项目路径、占用空间和保护状态，并支持在访达中快速定位"
+      ],
+      "faq": [
+        {
+          "question": "MacClean 会永久删除文件吗？",
+          "answer": "不会。所有删除操作都需要确认，选中的文件只会移入废纸篓，在清空废纸篓前仍可恢复。"
+        },
+        {
+          "question": "MacClean 会修改受保护的系统文件吗？",
+          "answer": "不会。它不会操作 /System、/usr、/bin 等受保护系统目录；需要管理员权限的项目只会展示，不会被静默修改。"
+        },
+        {
+          "question": "支持哪些 Mac？",
+          "answer": "通用版本支持运行 macOS 12 Monterey 或更高版本的 Apple 芯片与 Intel Mac。"
+        },
+        {
+          "question": "macOS 提示无法验证开发者怎么办？",
+          "answer": "当前版本采用临时签名，未经 Apple 公证。首次打开被拦截后，请前往「系统设置 → 隐私与安全性」选择「仍要打开」。"
+        }
+      ],
+      "screenshots": [],
+      "screenshotTabs": [],
+      "ctaTitle": "准备清理你的 Mac？",
+      "ctaDescription": "下载同时支持 Apple 芯片与 Intel Mac 的通用版本。"
+    },
     "mmh": {
       "name": "MMH",
       "tagline": "Mac 本地加密保险库",
@@ -323,7 +381,7 @@
     "title": "关于",
     "description": "一个专注本地优先、隐私与效率的小型独立软件项目。",
     "body1": "{name} 用来发布本地优先的应用与工具，重点放在隐私、效率和浏览器工作流。",
-    "body2": "当前公开项目包括 MMH、FileNest 和 Tab X。它们都尽量保持简洁、直接，并把数据留在用户自己手里。",
+    "body2": "当前公开项目包括 MacClean、MMH、FileNest 和 Tab X。它们都尽量保持简洁、直接，并把数据留在用户自己手里。",
     "builtBy": "开发者",
     "reachOut": "你可以通过这里联系我：",
     "body3": "本站（{host}）提供应用、文档和更新日志。"
@@ -395,6 +453,7 @@
   },
   "loading": "加载中...",
   "footer": {
+    "macclean": "MacClean",
     "mmh": "MMH",
     "filenest": "FileNest",
     "tabx": "Tab X",

@@ -1,5 +1,6 @@
 import { Search } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { AppIcon } from "@/components/app-icon";
 import { PageHeader } from "@/components/page-header";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "@/i18n/navigation";
@@ -21,6 +22,7 @@ type SearchResult = {
   description: string;
   href: string;
   meta?: string;
+  iconSrc?: string;
   haystack: string;
 };
 
@@ -54,6 +56,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
       title: app.name,
       description: app.description,
       href: `/apps/${app.slug}`,
+      iconSrc: app.iconSrc,
       meta: [app.category, app.latestVersion ? `v${app.latestVersion}` : ""]
         .filter(Boolean)
         .join(" · "),
@@ -130,7 +133,16 @@ export default async function SearchPage({ params, searchParams }: Props) {
                     </span>
                   )}
                 </div>
-                <h2 className="mt-3 text-lg font-semibold">{result.title}</h2>
+                <div className="mt-3 flex items-center gap-3">
+                  {result.iconSrc && (
+                    <AppIcon
+                      app={{ name: result.title, iconSrc: result.iconSrc }}
+                      size={40}
+                      className="rounded-[22%]"
+                    />
+                  )}
+                  <h2 className="text-lg font-semibold">{result.title}</h2>
+                </div>
                 <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
                   {result.description}
                 </p>

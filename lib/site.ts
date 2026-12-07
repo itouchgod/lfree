@@ -24,6 +24,7 @@ export const navHrefs = [
 ] as const;
 
 export const footerHrefs = [
+  { href: "/apps/macclean", key: "macclean" as const },
   { href: "/apps/mmh", key: "mmh" as const },
   { href: "/apps/filenest", key: "filenest" as const },
   { href: "/apps/tab-x", key: "tabx" as const },

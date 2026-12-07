@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BookOpen, FileText } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { AppIcon } from "@/components/app-icon";
 import { AppDownloadPanel } from "@/components/app-download-panel";
 import { AppDownloadButtons } from "@/components/app-download-buttons";
 import { AppInfoGrid } from "@/components/app-info-grid";
@@ -31,7 +32,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const messages = (await import(`@/messages/${locale}.json`)).default;
   const app = getLocalizedApp(slug, messages.apps as Record<string, AppMessages>);
   if (!app) return { title: "App Not Found" };
-  return { title: app.name, description: app.description };
+  return {
+    title: app.name,
+    description: app.description,
+    keywords: [app.name, app.type, app.category, ...app.tags],
+  };
 }
 
 export default async function AppDetailPage({ params }: Props) {
@@ -61,11 +66,14 @@ export default async function AppDetailPage({ params }: Props) {
                 <span className="text-sm text-muted-foreground">v{app.latestVersion}</span>
               )}
             </div>
-            <div>
-              <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">
-                {app.name}
-              </h1>
-              <p className="mt-3 text-base text-muted-foreground md:text-lg">{app.tagline}</p>
+            <div className="flex items-center gap-4">
+              <AppIcon app={app} size={76} className="rounded-[22%]" preload />
+              <div>
+                <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">
+                  {app.name}
+                </h1>
+                <p className="mt-2 text-base text-muted-foreground md:text-lg">{app.tagline}</p>
+              </div>
             </div>
             <p className="max-w-xl leading-relaxed text-muted-foreground">{app.description}</p>
             <div className="flex flex-col gap-3 pt-1">
@@ -87,13 +95,19 @@ export default async function AppDetailPage({ params }: Props) {
             </div>
           </div>
 
-          <AppScreenshots
-            screenshots={app.screenshots ?? []}
-            showTitle={false}
-            dotLabels={appMessages[slug]?.screenshotTabs ?? []}
-            layout={app.screenshotLayout ?? "mixed"}
-            embedded
-          />
+          {(app.screenshots?.length ?? 0) > 0 ? (
+            <AppScreenshots
+              screenshots={app.screenshots ?? []}
+              showTitle={false}
+              dotLabels={appMessages[slug]?.screenshotTabs ?? []}
+              layout={app.screenshotLayout ?? "mixed"}
+              embedded
+            />
+          ) : (
+            <div className="flex min-h-[280px] items-center justify-center rounded-2xl border border-border/40 bg-card/25 p-10">
+              <AppIcon app={app} size={220} className="rounded-[22%] drop-shadow-2xl" preload />
+            </div>
+          )}
         </div>
       </section>
 
