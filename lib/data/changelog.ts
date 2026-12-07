@@ -1,13 +1,24 @@
 import type { Locale } from "@/i18n/routing";
-import { getAllContent, getContentBySlug, getChangelogByApp } from "@/lib/content";
-import { getPublishedApps } from "@/lib/data/apps";
+import { getAllContent, getContentBySlug, getChangelogByApp, type ContentFrontmatter } from "@/lib/content";
+import { getPublishedAppBySlug, getPublishedApps } from "@/lib/data/apps";
+
+function isPublishedRelease(entry: { frontmatter: ContentFrontmatter }) {
+  const { appSlug, published } = entry.frontmatter;
+  return published !== false && (!appSlug || Boolean(getPublishedAppBySlug(appSlug)));
+}
+
+export function getChangelogTitle({ appSlug, title }: ContentFrontmatter) {
+  const app = appSlug ? getPublishedAppBySlug(appSlug) : undefined;
+  return app && /^v?\d/.test(title) ? `${app.name} ${title.replace(/^v/, "")}` : title;
+}
 
 export function getChangelogEntries(locale: Locale = "en") {
-  return getAllContent("changelog", locale);
+  return getAllContent("changelog", locale).filter(isPublishedRelease);
 }
 
 export function getChangelogEntry(slug: string, locale: Locale = "en") {
-  return getContentBySlug("changelog", slug, locale);
+  const entry = getContentBySlug("changelog", slug, locale);
+  return entry && isPublishedRelease(entry) ? entry : null;
 }
 
 export function getLatestChangelogEntries(limit = 5, locale: Locale = "en") {

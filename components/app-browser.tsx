@@ -1,11 +1,9 @@
 "use client";
 
-import { Search, SlidersHorizontal } from "lucide-react";
+import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { AppCard } from "@/components/app-card";
-import { Badge } from "@/components/ui/badge";
 import type { App } from "@/lib/data/apps";
-import { cn } from "@/lib/utils";
 
 interface AppBrowserLabels {
   searchPlaceholder: string;
@@ -16,7 +14,7 @@ interface AppBrowserLabels {
   showing: string;
   result: string;
   results: string;
-  actionTemplate: string;
+  reset: string;
   statusLabels: Record<App["status"], string>;
 }
 
@@ -55,77 +53,81 @@ export function AppBrowser({ apps, labels }: AppBrowserProps) {
   }, [apps, category, query, status]);
 
   const resultLabel = filtered.length === 1 ? labels.result : labels.results;
+  const hasFilters = Boolean(query.trim()) || category !== "all" || status !== "all";
+  const filterClass = "min-h-11 rounded-xl border border-border bg-card px-3 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-ring";
+
+  function resetFilters() {
+    setQuery("");
+    setCategory("all");
+    setStatus("all");
+  }
 
   return (
-    <div className="space-y-5">
-      <div className="grid gap-3 rounded-lg border border-border/50 bg-card/35 p-3 md:grid-cols-[minmax(0,1fr)_auto_auto]">
-        <label className="relative block">
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-border bg-card/60 p-2">
+        <div className="relative min-w-0 flex-[1_1_9rem]">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <input
             type="search"
+            aria-label={labels.searchPlaceholder}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={labels.searchPlaceholder}
-            className="h-10 w-full rounded-lg border border-border/60 bg-background/70 pl-9 pr-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary/50"
+            className="h-11 w-full rounded-xl border border-border bg-background pl-9 pr-3 text-sm placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring"
           />
-        </label>
-
-        <div className="flex items-center gap-2 rounded-lg border border-border/60 bg-background/70 px-3 text-sm text-muted-foreground">
-          <SlidersHorizontal className="h-4 w-4" />
-          <select
-            value={category}
-            onChange={(event) => setCategory(event.target.value)}
-            aria-label={labels.filters}
-            className="h-10 bg-transparent text-foreground outline-none"
-          >
-            <option value="all">{labels.allCategories}</option>
-            {categories.map((item) => (
-              <option key={item} value={item}>
-              {item}
-              </option>
-            ))}
-          </select>
         </div>
 
         <select
-          value={status}
-          onChange={(event) => setStatus(event.target.value)}
-          aria-label={labels.allStatuses}
-          className="h-10 rounded-lg border border-border/60 bg-background/70 px-3 text-sm text-foreground outline-none focus:border-primary/50"
+          value={category}
+          onChange={(event) => setCategory(event.target.value)}
+          aria-label={labels.filters}
+          className={filterClass}
         >
-          <option value="all">{labels.allStatuses}</option>
-          {statuses.map((item) => (
+          <option value="all">{labels.allCategories}</option>
+          {categories.map((item) => (
             <option key={item} value={item}>
-              {labels.statusLabels[item]}
+              {item}
             </option>
           ))}
         </select>
+
+        {statuses.length > 1 && (
+          <select
+            value={status}
+            onChange={(event) => setStatus(event.target.value)}
+            aria-label={labels.allStatuses}
+            className={filterClass}
+          >
+            <option value="all">{labels.allStatuses}</option>
+            {statuses.map((item) => (
+              <option key={item} value={item}>{labels.statusLabels[item]}</option>
+            ))}
+          </select>
+        )}
       </div>
 
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-sm text-muted-foreground">
+      <div className={hasFilters ? "flex items-center justify-between gap-3" : "sr-only"}>
+        <p role="status" className="text-sm text-muted-foreground">
           {labels.showing} {filtered.length} {resultLabel}
         </p>
-        {category !== "all" && <Badge variant="secondary">{category}</Badge>}
+        {hasFilters && (
+          <button type="button" onClick={resetFilters} className="min-h-10 text-sm font-medium text-primary hover:underline">
+            {labels.reset}
+          </button>
+        )}
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-border/50 bg-card/40 p-10 text-center text-sm text-muted-foreground">
+        <div className="rounded-2xl border border-border bg-card p-10 text-center text-sm text-muted-foreground">
           {labels.empty}
         </div>
       ) : (
-        <div
-          className={cn(
-            "grid gap-4",
-            filtered.length === 1 ? "md:grid-cols-1" : "sm:grid-cols-2 lg:grid-cols-3"
-          )}
-        >
+        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
           {filtered.map((app) => (
             <AppCard
               key={app.slug}
               app={app}
               statusLabel={labels.statusLabels[app.status]}
-              actionLabel={labels.actionTemplate.replace("{name}", app.name)}
             />
           ))}
         </div>

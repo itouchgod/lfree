@@ -43,6 +43,7 @@ const components: Components = {
       return (
         <a
           href={href}
+          download={isDownload || undefined}
           target={isExternal ? "_blank" : undefined}
           rel={isExternal ? "noopener noreferrer" : undefined}
           className={className}
@@ -58,7 +59,7 @@ const components: Components = {
     );
   },
   table: ({ children }) => (
-    <div className="mb-6 overflow-hidden rounded-lg border border-border/50 bg-card/30">
+    <div className="mb-6 overflow-x-auto rounded-lg border border-border/50 bg-card/30">
       <table className="w-full text-left text-sm">{children}</table>
     </div>
   ),

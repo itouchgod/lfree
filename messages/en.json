@@ -42,11 +42,15 @@
     }
   },
   "appsPage": {
-    "description": "Browse LFree's public local-first apps and filter by type, status, or keyword.",
-    "searchPlaceholder": "Search apps, tags, or use cases",
+    "title": "Practical apps for every day",
+    "description": "Local-first tools built for macOS and Chrome.",
+    "featuredSummary": "Uninstall apps, clear leftover files, and review startup items and extensions.",
+    "details": "View details",
+    "searchPlaceholder": "Search apps",
     "allCategories": "All categories",
     "allStatuses": "All statuses",
-    "filters": "Filters",
+    "filters": "Filter by app category",
+    "reset": "Clear filters",
     "empty": "No matching apps found.",
     "showing": "Showing",
     "result": "result",
@@ -362,14 +366,15 @@
   },
   "changelog": {
     "title": "Changelog",
-    "description": "Release history for MMH, FileNest, and Tab X.",
+    "description": "See what’s new, improved, and fixed across the apps.",
+    "readUpdate": "Read update",
     "empty": "No releases yet.",
     "backToApps": "← All apps",
     "backToAll": "Changelog"
   },
   "docs": {
     "title": "Documentation",
-    "description": "Guides and references for LFree tools.",
+    "description": "Find installation steps and learn how to use each app.",
     "back": "Back to docs"
   },
   "blog": {

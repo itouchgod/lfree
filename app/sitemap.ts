@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getAllContentSlugs } from "@/lib/content";
 import { routing } from "@/i18n/routing";
 import { getPublishedApps } from "@/lib/data/apps";
+import { getChangelogEntries } from "@/lib/data/changelog";
 import { siteConfig } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -37,9 +38,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
 
   const changelogRoutes = routing.locales.flatMap((locale) =>
-    getAllContentSlugs("changelog", locale).map((slug) => ({
+    getChangelogEntries(locale).map(({ slug, frontmatter }) => ({
       url: `${base}/${locale}/changelog/${slug}`,
-      lastModified: new Date(),
+      lastModified: new Date(frontmatter.date),
       changeFrequency: "weekly" as const,
       priority: 0.6,
     }))

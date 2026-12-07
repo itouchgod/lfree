@@ -21,7 +21,7 @@ export function LocaleSwitcher() {
 
   return (
     <div
-      className="flex items-center rounded-lg border border-border/60 bg-card/50 p-0.5 text-xs"
+      className="flex shrink-0 items-center gap-0.5 text-xs"
       role="group"
       aria-label="Language"
     >
@@ -29,11 +29,12 @@ export function LocaleSwitcher() {
         <button
           key={loc}
           type="button"
+          aria-pressed={locale === loc}
           onClick={() => switchLocale(loc)}
           className={cn(
-            "rounded-md px-2.5 py-1 font-medium transition-colors",
+            "rounded-lg px-2.5 py-2 font-medium transition-colors",
             locale === loc
-              ? "bg-accent text-foreground"
+              ? "bg-secondary text-foreground"
               : "text-muted-foreground hover:text-foreground"
           )}
         >

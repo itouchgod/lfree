@@ -5,15 +5,17 @@ import { cn } from "@/lib/utils";
 interface AppIconProps {
   app: Pick<App, "name" | "iconSrc">;
   size?: number;
+  sizes?: string;
   className?: string;
-  preload?: boolean;
+  decorative?: boolean;
 }
 
 export function AppIcon({
   app,
   size = 40,
+  sizes,
   className,
-  preload = false,
+  decorative = false,
 }: AppIconProps) {
   if (!app.iconSrc) {
     return (
@@ -33,13 +35,10 @@ export function AppIcon({
   return (
     <Image
       src={app.iconSrc}
-      alt={`${app.name} logo`}
+      alt={decorative ? "" : app.name}
       width={size}
       height={size}
-      sizes={`${size}px`}
-      preload={preload}
-      loading={preload ? "eager" : undefined}
-      fetchPriority={preload ? "high" : undefined}
+      sizes={sizes}
       className={cn("shrink-0 object-contain", className)}
     />
   );

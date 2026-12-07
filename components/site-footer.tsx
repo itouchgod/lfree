@@ -8,18 +8,18 @@ export async function SiteFooter() {
   const meta = await getTranslations("meta");
 
   return (
-    <footer className="mt-auto border-t border-border/40">
-      <div className="container flex flex-col gap-6 py-9 md:flex-row md:items-center md:justify-between">
+    <footer className="mt-auto border-t border-border/65 bg-secondary/55">
+      <div className="container flex flex-col gap-5 py-7 lg:flex-row lg:items-center lg:justify-between">
         <div className="space-y-2">
           <Link href="/" className="inline-flex items-center" aria-label={siteConfig.name}>
-            <SiteLogo size={32} />
+            <SiteLogo size={28} />
           </Link>
-          <p className="max-w-sm text-sm text-muted-foreground">
+          <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
             {meta("siteDescription")}
           </p>
         </div>
 
-        <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
+        <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
           {footerHrefs.map((link) => (
             <Link
               key={link.href}
@@ -32,8 +32,8 @@ export async function SiteFooter() {
         </nav>
       </div>
 
-      <div className="container border-t border-border/40 py-5 text-xs text-muted-foreground">
-        <p>
+      <div className="container text-xs text-muted-foreground">
+        <p className="border-t border-border/85 py-4">
           © {new Date().getFullYear()} {siteConfig.name} · {siteConfig.developer}{" "}
           ·{" "}
           <a href={`mailto:${siteConfig.email}`} className="hover:text-foreground">

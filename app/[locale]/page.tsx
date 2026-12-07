@@ -1,12 +1,10 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowRight, BookOpen, Download } from "lucide-react";
-import { AppIcon } from "@/components/app-icon";
-import { Button } from "@/components/ui/button";
+import { ChevronRight } from "lucide-react";
+import { AppCard } from "@/components/app-card";
+import { FeaturedApp } from "@/components/featured-app";
+import { PageHeader } from "@/components/page-header";
 import { Link } from "@/i18n/navigation";
-import {
-  getLocalizedPublishedApps,
-  type AppMessages,
-} from "@/lib/data/apps-i18n";
+import { getLocalizedPublishedApps, type AppMessages } from "@/lib/data/apps-i18n";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -14,65 +12,31 @@ export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const messages = (await import(`@/messages/${locale}.json`)).default;
-  const appMessages = messages.apps as Record<string, AppMessages>;
-  const apps = getLocalizedPublishedApps(appMessages);
-
-  const t = await getTranslations("home");
+  const [{ default: messages }, t] = await Promise.all([
+    import(`@/messages/${locale}.json`),
+    getTranslations("home"),
+  ]);
+  const apps = getLocalizedPublishedApps(messages.apps as Record<string, AppMessages>);
+  const featured = apps.find((app) => app.slug === "macclean");
 
   return (
     <>
-      <section className="container py-16 md:py-24">
-        <div className="max-w-2xl">
-          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-            {t("title")}
-          </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-            {t("description")}
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Button asChild>
-              <Link href="/apps">
-                <Download className="h-4 w-4" />
-                {t("primaryCta")}
-              </Link>
-            </Button>
-            <Button asChild variant="secondary">
-              <Link href="/docs">
-                <BookOpen className="h-4 w-4" />
-                {t("guides")}
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      <section className="container pb-20">
-        <div className="border-t border-border/50">
-          {apps.map((app) => (
-            <Link
-              key={app.slug}
-              href={`/apps/${app.slug}`}
-              className="group grid gap-3 border-b border-border/50 py-5 transition-colors hover:border-primary/40 md:grid-cols-[220px_minmax(0,1fr)_auto] md:items-center"
-            >
-              <div className="flex items-center gap-3">
-                <AppIcon app={app} size={44} className="rounded-[22%]" />
-                <div>
-                  <h2 className="font-semibold">{app.name}</h2>
-                  <p className="mt-1 text-xs text-muted-foreground">{app.type}</p>
-                </div>
-              </div>
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                {app.tagline}
-              </p>
-              <span className="inline-flex items-center gap-1 text-sm font-medium text-primary">
-                {t("viewApp", { name: app.name })}
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </span>
+      <PageHeader title={t("title")} description={t("description")} />
+      <div className="container space-y-8 pb-14 sm:pb-16">
+        {featured && <FeaturedApp app={featured} />}
+        <section>
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+            <h2 className="text-2xl font-semibold tracking-tight">{t("products")}</h2>
+            <Link href="/apps" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
+              {t("allApps")}
+              <ChevronRight className="size-4" aria-hidden />
             </Link>
-          ))}
-        </div>
-      </section>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+            {apps.map((app) => <AppCard key={app.slug} app={app} />)}
+          </div>
+        </section>
+      </div>
     </>
   );
 }

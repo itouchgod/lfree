@@ -55,7 +55,7 @@ export default async function DocDetailPage({ params }: Props) {
             {t("back")}
           </Link>
           <p className="text-sm text-muted-foreground">
-            {doc.frontmatter.category} · {formatDate(doc.frontmatter.date)}
+            {doc.frontmatter.category} · {formatDate(doc.frontmatter.date, locale)}
           </p>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
             {doc.frontmatter.title}

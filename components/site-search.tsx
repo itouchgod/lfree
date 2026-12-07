@@ -19,7 +19,7 @@ export function SiteSearch({ compact = false, onSearch }: SiteSearchProps) {
   return (
     <form
       role="search"
-      className={compact ? "relative w-full" : "relative w-56 lg:w-72"}
+      className={compact ? "relative w-full" : "relative w-44 lg:w-64"}
       onSubmit={(event) => {
         event.preventDefault();
         const nextQuery = query.trim();
@@ -39,7 +39,7 @@ export function SiteSearch({ compact = false, onSearch }: SiteSearchProps) {
         placeholder={t("placeholder")}
         aria-label={t("label")}
         autoComplete="off"
-        className="h-10 w-full rounded-xl border border-border/60 bg-secondary/60 pl-9 pr-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus:border-primary/50 focus:bg-secondary"
+        className="h-9 w-full rounded-xl border border-border bg-secondary/55 pl-9 pr-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
         data-locale={locale}
       />
     </form>

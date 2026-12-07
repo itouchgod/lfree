@@ -1,51 +1,23 @@
-import { ArrowUpRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { AppIcon } from "@/components/app-icon";
-import { Badge, statusToBadgeVariant } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import type { App } from "@/lib/data/apps";
 
-interface AppCardProps {
-  app: App;
-  statusLabel: string;
-  actionLabel: string;
-}
-
-export function AppCard({ app, statusLabel, actionLabel }: AppCardProps) {
+export function AppCard({ app, statusLabel }: { app: App; statusLabel?: string }) {
   return (
-    <Link href={`/apps/${app.slug}`} className="group block h-full">
-      <Card className="h-full transition-all duration-300 hover:border-primary/30 hover:bg-card hover:shadow-glow">
-        <CardHeader className="p-4 pb-3">
-          <div className="flex items-start justify-between gap-3">
-            <AppIcon app={app} size={40} className="rounded-[22%]" />
-            <ArrowUpRight className="h-4 w-4 text-muted-foreground opacity-0 transition-all group-hover:opacity-100 group-hover:text-primary" />
-          </div>
-          <CardTitle className="mt-3 text-base">{app.name}</CardTitle>
-          <p className="text-xs text-muted-foreground">{app.type}</p>
-        </CardHeader>
-        <CardContent className="space-y-3 p-4 pt-0">
-          <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-            {app.tagline}
-          </p>
-          <div className="flex flex-wrap gap-1.5">
-            <Badge variant="secondary">{app.category}</Badge>
-            {app.tags.slice(0, 1).map((tag) => (
-              <Badge key={tag} variant="muted">
-                {tag}
-              </Badge>
-            ))}
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <Badge variant={statusToBadgeVariant(app.status)}>{statusLabel}</Badge>
-            {app.latestVersion && (
-              <span className="text-xs text-muted-foreground">v{app.latestVersion}</span>
-            )}
-          </div>
-          <span className="inline-block text-sm font-medium text-primary">
-            {actionLabel}
-          </span>
-        </CardContent>
-      </Card>
+    <Link
+      href={`/apps/${app.slug}`}
+      className="group grid h-full min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-border bg-card px-4 py-4 transition-colors hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:gap-5 sm:px-5"
+    >
+      <AppIcon app={app} size={76} className="size-14 sm:size-[4.75rem]" sizes="(min-width: 640px) 76px, 56px" decorative />
+      <div>
+        <h3 className="text-xl leading-tight font-semibold tracking-tight">{app.name}</h3>
+        <p className="mt-1 text-sm leading-snug text-secondary-foreground lg:text-[15px]">{app.tagline}</p>
+        <p className="mt-1.5 text-xs text-muted-foreground lg:text-sm">
+          {[app.type, app.latestVersion && `v${app.latestVersion}`, app.status !== "Released" && statusLabel].filter(Boolean).join(" · ")}
+        </p>
+      </div>
+      <ChevronRight className="size-4 text-muted-foreground group-hover:text-primary" aria-hidden />
     </Link>
   );
 }

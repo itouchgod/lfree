@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AppBrowser } from "@/components/app-browser";
+import { FeaturedApp } from "@/components/featured-app";
 import { PageHeader } from "@/components/page-header";
 import {
   getLocalizedPublishedApps,
@@ -22,15 +23,17 @@ export default async function AppsPage({ params }: Props) {
   const appMessages = messages.apps as Record<string, AppMessages>;
   const apps = getLocalizedPublishedApps(appMessages);
 
-  const t = await getTranslations("nav");
-  const tHome = await getTranslations("home");
-  const tApps = await getTranslations("appsPage");
-  const tStatus = await getTranslations("status");
+  const [tApps, tStatus] = await Promise.all([
+    getTranslations("appsPage"),
+    getTranslations("status"),
+  ]);
+  const featured = apps.find((app) => app.slug === "macclean");
 
   return (
     <>
-      <PageHeader title={t("apps")} description={tApps("description")} />
-      <section className="container max-w-5xl pb-14">
+      <PageHeader title={tApps("title")} description={tApps("description")} />
+      <section className="container space-y-6 pb-12 sm:space-y-7 sm:pb-16">
+        {featured && <FeaturedApp app={featured} />}
         <AppBrowser
           apps={apps}
           labels={{
@@ -42,7 +45,7 @@ export default async function AppsPage({ params }: Props) {
             showing: tApps("showing"),
             result: tApps("result"),
             results: tApps("results"),
-            actionTemplate: tHome("viewApp", { name: "{name}" }),
+            reset: tApps("reset"),
             statusLabels: {
               Released: tStatus("Released"),
               "In Development": tStatus("In Development"),

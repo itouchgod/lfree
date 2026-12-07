@@ -17,17 +17,18 @@ interface AppInfoGridLabels {
 interface AppInfoGridProps {
   app: App;
   labels: AppInfoGridLabels;
+  locale?: string;
 }
 
 const iconClassName = "h-4 w-4 text-primary";
 
-export function AppInfoGrid({ app, labels }: AppInfoGridProps) {
+export function AppInfoGrid({ app, labels, locale }: AppInfoGridProps) {
   const items = [
     {
-      label: `${labels.version} / ${labels.updated}`,
+      label: [app.latestVersion && labels.version, app.updatedAt && labels.updated].filter(Boolean).join(" / "),
       value: [
-        app.latestVersion ? `v${app.latestVersion}` : "-",
-        app.updatedAt ? formatDate(app.updatedAt) : "",
+        app.latestVersion ? `v${app.latestVersion}` : "",
+        app.updatedAt ? formatDate(app.updatedAt, locale) : "",
       ]
         .filter(Boolean)
         .join(" · "),
@@ -53,10 +54,10 @@ export function AppInfoGrid({ app, labels }: AppInfoGridProps) {
   return (
     <section className="container pb-8">
       <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
-        {items.map((item) => (
+        {items.filter((item) => item.value).map((item) => (
           <div
             key={item.label}
-            className="rounded-lg border border-border/50 bg-card/30 p-3"
+            className="rounded-xl border border-border bg-card p-4"
           >
             <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
               {item.icon}

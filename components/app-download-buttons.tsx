@@ -33,9 +33,15 @@ export function AppDownloadButtons({ app, size = "default" }: AppDownloadButtons
 
   if (downloads.length === 1) {
     const [dl] = downloads;
+    const localDownload = dl.url.startsWith("/downloads/");
     return (
       <Button size={size === "lg" ? "lg" : "default"} asChild>
-        <a href={dl.url} target="_blank" rel="noopener noreferrer">
+        <a
+          href={dl.url}
+          download={localDownload || undefined}
+          target={localDownload ? undefined : "_blank"}
+          rel={localDownload ? undefined : "noopener noreferrer"}
+        >
           <Download className="h-4 w-4" />
           {t("appVersion", {
             name: app.name,
