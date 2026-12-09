@@ -17,17 +17,17 @@ export function ChangelogTimeline({
   readUpdate: string;
 }) {
   return (
-    <ol className="divide-y divide-border rounded-2xl border border-border bg-card px-4 sm:px-7">
+    <ol className="border-t border-border">
       {entries.map(({ slug, frontmatter }) => {
         const app = frontmatter.appSlug ? getPublishedAppBySlug(frontmatter.appSlug) : undefined;
         const title = getChangelogTitle(frontmatter);
 
         return (
-          <li key={slug} className="grid gap-y-2 py-5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-0 sm:py-6">
+          <li key={slug} className="grid gap-y-3 border-b border-border py-6 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-0 sm:py-8">
             <time dateTime={frontmatter.date} className="text-sm text-muted-foreground sm:pt-1 sm:pr-4">
               {formatDate(frontmatter.date, locale)}
             </time>
-            <article className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-1.5 sm:border-l sm:border-border sm:pl-5 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-4">
+            <article className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-1.5 sm:pl-5 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-5">
               {app && <AppIcon app={app} size={48} className="size-10 sm:size-12" sizes="(min-width: 640px) 48px, 40px" decorative />}
               <div className="col-start-2">
                 <h2 className="text-lg leading-tight font-semibold tracking-tight sm:text-xl">{title}</h2>

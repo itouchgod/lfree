@@ -52,12 +52,12 @@ export function AppInfoGrid({ app, labels, locale }: AppInfoGridProps) {
   ];
 
   return (
-    <section className="container pb-8">
-      <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+    <section className="container pb-12">
+      <div className="grid border-y border-border sm:grid-cols-2 xl:grid-cols-4">
         {items.filter((item) => item.value).map((item) => (
           <div
             key={item.label}
-            className="rounded-xl border border-border bg-card p-4"
+            className="border-b border-border py-5 sm:border-l sm:px-5 sm:[&:nth-child(odd)]:border-l-0 xl:border-b-0 xl:border-l xl:[&:nth-child(odd)]:border-l xl:first:border-l-0"
           >
             <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
               {item.icon}

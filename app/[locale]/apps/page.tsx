@@ -1,6 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AppBrowser } from "@/components/app-browser";
-import { FeaturedApps } from "@/components/featured-app";
 import { PageHeader } from "@/components/page-header";
 import {
   getLocalizedPublishedApps,
@@ -31,8 +30,7 @@ export default async function AppsPage({ params }: Props) {
   return (
     <>
       <PageHeader title={tApps("title")} description={tApps("description")} />
-      <section className="container space-y-6 pb-12 sm:space-y-7 sm:pb-16">
-        <FeaturedApps apps={apps} />
+      <section className="container pb-16 sm:pb-24">
         <AppBrowser
           apps={apps}
           labels={{

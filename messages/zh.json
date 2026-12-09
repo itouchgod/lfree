@@ -24,12 +24,12 @@
   },
   "home": {
     "eyebrow": "本地优先 · 独立开发 · 重视隐私",
-    "title": "本地优先的实用工具",
-    "description": "清理 Mac、加密私密文件、整理常用文件夹和浏览器标签页。",
-    "primaryCta": "浏览应用",
+    "title": "实用工具，安静工作。",
+    "description": "本地优先的小应用，让 Mac 和浏览器更轻松。",
+    "primaryCta": "查看应用",
     "secondaryCta": "查看更新",
     "featured": "重点应用",
-    "products": "应用",
+    "products": "全部应用",
     "productsTitle": "当前可用产品",
     "allApps": "全部应用",
     "latestUpdates": "最近更新",
@@ -43,8 +43,8 @@
     }
   },
   "appsPage": {
-    "title": "好用的日常工具",
-    "description": "为 macOS 与 Chrome 打造的本地优先应用。",
+    "title": "应用",
+    "description": "小而专注，用完即退到幕后。",
     "featuredSummary": "卸载应用、清理残留文件，检查启动项和扩展。",
     "details": "查看详情",
     "chooseDownload": "选择下载版本",

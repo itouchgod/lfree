@@ -2,20 +2,20 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --background: #f5f5f7;
-  --foreground: #1d1d1f;
+  --background: #ffffff;
+  --foreground: #101114;
   --card: #fff;
-  --card-foreground: #1d1d1f;
-  --primary: #0066cc;
+  --card-foreground: #101114;
+  --primary: #0a55ff;
   --primary-foreground: #fff;
-  --secondary: #eceef2;
-  --secondary-foreground: #333842;
-  --muted: #eceef2;
-  --muted-foreground: #535b68;
-  --accent: #e6eefb;
-  --accent-foreground: #0056ad;
-  --border: #d7dbe3;
-  --ring: #0066cc;
+  --secondary: #f4f5f7;
+  --secondary-foreground: #353941;
+  --muted: #f4f5f7;
+  --muted-foreground: #626772;
+  --accent: #edf3ff;
+  --accent-foreground: #0847d8;
+  --border: #d9dce2;
+  --ring: #0a55ff;
 }
 
 @theme inline {
@@ -35,9 +35,9 @@
   --color-ring: var(--ring);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-  --shadow-soft: 0 4px 18px -8px rgb(22 39 63 / 18%);
-  --shadow-elevated: 0 24px 48px -12px rgb(22 39 63 / 24%);
-  --shadow-glow: 0 8px 30px -10px rgb(0 102 204 / 18%);
+  --shadow-soft: 0 14px 35px -24px rgb(15 23 42 / 28%);
+  --shadow-elevated: 0 28px 70px -30px rgb(15 23 42 / 35%);
+  --shadow-glow: 0 18px 50px -28px rgb(10 85 255 / 45%);
 }
 
 @utility shadow-soft {
@@ -68,15 +68,43 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: -apple-system, BlinkMacSystemFont, var(--font-sans), "PingFang SC", system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
 }
 
 .container {
   width: 100%;
-  max-width: 76rem;
+  max-width: 84rem;
   margin-left: auto;
   margin-right: auto;
   padding-left: 1.25rem;
   padding-right: 1.25rem;
+}
+
+@keyframes icon-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--icon-rotate, 0deg)); }
+  50% { transform: translate3d(0, -10px, 0) rotate(var(--icon-rotate, 0deg)); }
+}
+
+.icon-drift {
+  animation: icon-drift 6s ease-in-out infinite;
+  animation-delay: var(--icon-delay, 0s);
+}
+
+.editorial-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  transition: background-size 220ms ease;
+}
+
+.editorial-link:hover {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-drift { animation: none; }
+  *, *::before, *::after { scroll-behavior: auto !important; }
 }
 
 ::selection {

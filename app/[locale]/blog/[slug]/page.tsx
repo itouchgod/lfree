@@ -54,7 +54,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           {post.frontmatter.category && ` · ${post.frontmatter.category}`}
           {post.frontmatter.readingTime && ` · ${post.frontmatter.readingTime}`}
         </p>
-        <h1 className="text-4xl font-semibold tracking-tight">
+        <h1 className="text-5xl leading-[1.02] font-semibold tracking-[-0.05em] sm:text-6xl">
           {post.frontmatter.title}
         </h1>
         <p className="text-lg text-muted-foreground">{post.frontmatter.description}</p>

@@ -54,7 +54,7 @@ export function AppBrowser({ apps, labels }: AppBrowserProps) {
 
   const resultLabel = filtered.length === 1 ? labels.result : labels.results;
   const hasFilters = Boolean(query.trim()) || category !== "all" || status !== "all";
-  const filterClass = "min-h-11 rounded-xl border border-border bg-card px-3 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-ring";
+  const filterClass = "min-h-11 border-0 border-b border-border bg-transparent px-1 text-sm text-foreground focus-visible:border-primary focus-visible:outline-none";
 
   function resetFilters() {
     setQuery("");
@@ -63,9 +63,9 @@ export function AppBrowser({ apps, labels }: AppBrowserProps) {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-border bg-card/60 p-2">
-        <div className="relative min-w-0 flex-[1_1_9rem]">
+    <div className="space-y-8">
+      <div className="flex flex-wrap items-end gap-x-8 gap-y-4">
+        <div className="relative min-w-0 flex-[1_1_20rem]">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <input
             type="search"
@@ -73,7 +73,7 @@ export function AppBrowser({ apps, labels }: AppBrowserProps) {
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={labels.searchPlaceholder}
-            className="h-11 w-full rounded-xl border border-border bg-background pl-9 pr-3 text-sm placeholder:text-muted-foreground focus-visible:outline-2 focus-visible:outline-ring"
+            className="h-12 w-full border-0 border-b border-border bg-transparent pl-9 pr-3 text-base placeholder:text-muted-foreground focus-visible:border-primary focus-visible:outline-none"
           />
         </div>
 
@@ -122,7 +122,7 @@ export function AppBrowser({ apps, labels }: AppBrowserProps) {
           {labels.empty}
         </div>
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+        <div>
           {filtered.map((app) => (
             <AppCard
               key={app.slug}

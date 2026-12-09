@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import type { App } from "@/lib/data/apps";
 import { cn } from "@/lib/utils";
 
@@ -8,6 +9,7 @@ interface AppIconProps {
   sizes?: string;
   className?: string;
   decorative?: boolean;
+  style?: CSSProperties;
 }
 
 export function AppIcon({
@@ -16,6 +18,7 @@ export function AppIcon({
   sizes,
   className,
   decorative = false,
+  style,
 }: AppIconProps) {
   if (!app.iconSrc) {
     return (
@@ -25,7 +28,7 @@ export function AppIcon({
           "inline-flex shrink-0 items-center justify-center rounded-[22%] bg-primary/10 font-semibold text-primary ring-1 ring-primary/20",
           className
         )}
-        style={{ width: size, height: size }}
+        style={{ width: size, height: size, ...style }}
       >
         {app.name.charAt(0)}
       </span>
@@ -39,6 +42,7 @@ export function AppIcon({
       width={size}
       height={size}
       sizes={sizes}
+      style={style}
       className={cn("shrink-0 object-contain", className)}
     />
   );

@@ -5,11 +5,11 @@ interface PageHeaderProps {
 
 export function PageHeader({ title, description }: PageHeaderProps) {
   return (
-    <header className="container pb-7 pt-10 sm:pb-8 sm:pt-12">
-      <div className="max-w-3xl space-y-2.5">
-        <h1 className="text-[2.25rem] leading-tight font-semibold tracking-tight sm:text-[2.75rem]">{title}</h1>
+    <header className="container pb-10 pt-14 sm:pb-14 sm:pt-20">
+      <div className="max-w-4xl space-y-4">
+        <h1 className="text-[3.25rem] leading-[0.96] font-semibold tracking-[-0.055em] sm:text-[4.75rem]">{title}</h1>
         {description && (
-          <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">{description}</p>
+          <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">{description}</p>
         )}
       </div>
     </header>

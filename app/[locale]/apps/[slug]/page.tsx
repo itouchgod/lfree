@@ -58,12 +58,12 @@ export default async function AppDetailPage({ params }: Props) {
 
   return (
     <>
-      <section className="container py-10 md:py-14">
+      <section className="container py-10 md:py-16">
         <Link href="/apps" className="mb-5 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
           <ArrowLeft className="size-4" aria-hidden />
           {t("allApps")}
         </Link>
-        <div className={`grid gap-7 rounded-[1.5rem] border border-border/75 p-5 sm:p-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:items-center ${screenshots.length ? "bg-card" : "product-stage"}`}>
+        <div className={`grid gap-10 border-y border-border py-8 sm:py-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16 ${screenshots.length ? "bg-card" : "product-stage px-6"}`}>
           <div className="max-w-2xl space-y-4">
             {app.status !== "Released" && (
               <Badge variant={statusToBadgeVariant(app.status)}>
@@ -73,7 +73,7 @@ export default async function AppDetailPage({ params }: Props) {
             <div className="flex items-center gap-4">
               <AppIcon app={app} size={76} className={screenshots.length ? "size-16 sm:size-[4.75rem]" : "size-16 lg:hidden"} decorative />
               <div>
-                <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">
+                <h1 className="text-5xl font-semibold tracking-[-0.055em] md:text-7xl">
                   {app.name}
                 </h1>
                 <p className="mt-2 text-base text-muted-foreground md:text-lg">{app.tagline}</p>
@@ -135,11 +135,11 @@ export default async function AppDetailPage({ params }: Props) {
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
           <div>
             <h2 className="mb-5 text-xl font-semibold">{t("features")}</h2>
-            <ul className="grid gap-2 md:grid-cols-2">
+            <ul className="grid border-t border-border md:grid-cols-2">
               {app.features.map((feature) => (
                 <li
                   key={feature}
-                  className="flex gap-3 rounded-xl border border-border bg-card px-4 py-3 text-sm leading-relaxed"
+                  className="flex gap-3 border-b border-border py-4 text-sm leading-relaxed md:odd:pr-5 md:even:border-l md:even:pl-5"
                 >
                   <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                   {feature}
@@ -149,9 +149,9 @@ export default async function AppDetailPage({ params }: Props) {
             {app.faq.length > 0 && (
               <div className="mt-8">
                 <h2 className="mb-4 text-xl font-semibold">{t("faq")}</h2>
-                <div className="divide-y divide-border rounded-2xl border border-border bg-card">
+                <div className="divide-y divide-border border-y border-border">
                   {app.faq.map(({ question, answer }) => (
-                    <details key={question} className="group px-4 py-3">
+                    <details key={question} className="group py-4">
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-1 text-sm font-medium [&::-webkit-details-marker]:hidden">
                         {question}
                         <ChevronDown className="size-4 shrink-0 text-primary group-open:rotate-180" aria-hidden />

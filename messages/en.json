@@ -24,12 +24,12 @@
   },
   "home": {
     "eyebrow": "Local-first · Indie-built · Privacy-minded",
-    "title": "Practical local-first tools",
-    "description": "A small collection for privacy, productivity, and calmer browser workflows.",
-    "primaryCta": "Browse Apps",
+    "title": "Practical tools. Quiet by design.",
+    "description": "Local-first apps for a calmer Mac and browser.",
+    "primaryCta": "Explore apps",
     "secondaryCta": "See Updates",
     "featured": "Featured App",
-    "products": "Apps",
+    "products": "All apps",
     "productsTitle": "Current public products",
     "allApps": "All apps",
     "latestUpdates": "Latest Updates",
@@ -43,8 +43,8 @@
     }
   },
   "appsPage": {
-    "title": "Practical apps for every day",
-    "description": "Local-first tools built for macOS and Chrome.",
+    "title": "Apps",
+    "description": "Small tools, built to stay out of your way.",
     "featuredSummary": "Uninstall apps, clear leftover files, and review startup items and extensions.",
     "details": "View details",
     "chooseDownload": "Choose download",

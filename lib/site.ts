@@ -20,6 +20,7 @@ export const siteConfig = {
 export const navHrefs = [
   { href: "/apps", key: "apps" as const },
   { href: "/docs", key: "docs" as const },
+  { href: "/blog", key: "blog" as const },
   { href: "/changelog", key: "changelog" as const },
 ] as const;
 

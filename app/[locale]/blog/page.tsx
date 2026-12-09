@@ -24,8 +24,8 @@ export default async function BlogPage({ params }: Props) {
         title={t("title")}
         description={t("description")}
       />
-      <section className="container pb-20">
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <section className="container pb-20 sm:pb-24">
+        <div>
           {posts.map((post) => (
             <BlogCard key={post.slug} post={post} />
           ))}

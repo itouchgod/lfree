@@ -11,12 +11,12 @@ interface MarkdownContentProps {
 
 const components: Components = {
   h2: ({ children }) => (
-    <h2 className="mb-3 mt-9 border-t border-border/40 pt-6 text-xl font-semibold tracking-tight text-foreground first:mt-0 first:border-0 first:pt-0">
+    <h2 className="mb-4 mt-12 border-t border-border pt-8 text-2xl font-semibold tracking-[-0.03em] text-foreground first:mt-0 first:border-0 first:pt-0">
       {children}
     </h2>
   ),
   h3: ({ children }) => (
-    <h3 className="mb-2 mt-6 text-base font-semibold text-foreground">{children}</h3>
+    <h3 className="mb-2 mt-7 text-lg font-semibold text-foreground">{children}</h3>
   ),
   p: ({ children }) => (
     <p className="mb-3 leading-7 text-muted-foreground">{children}</p>
@@ -80,7 +80,7 @@ const components: Components = {
   ),
   hr: () => <hr className="my-8 border-border/40" />,
   blockquote: ({ children }) => (
-    <blockquote className="mb-5 rounded-lg border-l-2 border-primary bg-primary/5 px-4 py-3 text-sm text-muted-foreground">
+    <blockquote className="mb-5 border-l-2 border-primary px-4 py-2 text-sm text-muted-foreground">
       {children}
     </blockquote>
   ),

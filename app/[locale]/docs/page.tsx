@@ -32,12 +32,12 @@ export default async function DocsPage({ params }: Props) {
     <>
       <PageHeader title={t("title")} description={t("description")} />
       <section className="container pb-14 sm:pb-20">
-        <ul className="divide-y divide-border rounded-2xl border border-border bg-card">
+        <ul>
           {docs.map(({ doc, app }) => (
-            <li key={doc.slug} className="first:rounded-t-2xl last:rounded-b-2xl">
+            <li key={doc.slug} className="border-t border-border last:border-b">
               <Link
                 href={`/docs/${doc.slug}`}
-                className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 rounded-[inherit] px-4 py-5 transition-colors hover:bg-accent/35 focus-visible:outline-2 focus-visible:outline-ring sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] sm:gap-x-6 sm:px-7 sm:py-6"
+                className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 py-5 transition-colors focus-visible:outline-2 focus-visible:outline-ring sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] sm:gap-x-7 sm:py-7"
               >
                 <AppIcon app={app} size={66} className="row-span-2 size-12 self-start sm:row-span-1 sm:size-[4.125rem] sm:self-center" sizes="(min-width: 640px) 66px, 48px" decorative />
                 <div>
@@ -47,7 +47,7 @@ export default async function DocsPage({ params }: Props) {
                 <time dateTime={doc.frontmatter.date} className="col-start-2 row-start-2 text-xs text-muted-foreground sm:col-start-3 sm:row-start-1 sm:text-sm">
                   {formatDate(doc.frontmatter.date, locale)}
                 </time>
-                <ChevronRight className="col-start-3 row-start-1 size-4 text-muted-foreground group-hover:text-primary sm:col-start-4" aria-hidden />
+                <ChevronRight className="col-start-3 row-start-1 size-5 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary sm:col-start-4" aria-hidden />
               </Link>
             </li>
           ))}

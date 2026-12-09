@@ -25,9 +25,9 @@ export async function CtaSection({
 
   return (
     <section className="container py-20">
-      <div className="relative overflow-hidden rounded-3xl border border-border/50 bg-gradient-to-br from-card via-card/80 to-primary/5 p-10 md:p-14 shadow-soft">
+      <div className="relative overflow-hidden border-y border-border py-14 md:py-20">
         <div className="relative z-10 mx-auto max-w-2xl text-center">
-          <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">
+          <h2 className="text-3xl font-semibold tracking-[-0.04em] md:text-5xl">
             {resolvedTitle}
           </h2>
           <p className="mt-4 text-muted-foreground">{resolvedDescription}</p>

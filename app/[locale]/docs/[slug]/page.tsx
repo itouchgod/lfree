@@ -46,7 +46,7 @@ export default async function DocDetailPage({ params }: Props) {
 
   return (
     <article className="pb-16">
-      <div className="border-b border-border/30 bg-card/15">
+      <div className="border-b border-border">
         <div className="container max-w-2xl py-8 md:py-10">
           <Link
             href="/docs"
@@ -58,7 +58,7 @@ export default async function DocDetailPage({ params }: Props) {
           <p className="text-sm text-muted-foreground">
             {doc.frontmatter.category} · {formatDate(doc.frontmatter.date, locale)}
           </p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight md:text-4xl">
+          <h1 className="mt-3 text-4xl leading-tight font-semibold tracking-[-0.04em] md:text-5xl">
             {doc.frontmatter.title}
           </h1>
           <p className="mt-3 text-base leading-relaxed text-muted-foreground md:text-lg">

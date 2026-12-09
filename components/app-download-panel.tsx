@@ -1,7 +1,6 @@
 import { Code2, ExternalLink, ShieldCheck } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { App } from "@/lib/data/apps";
 
 interface AppDownloadPanelProps {
@@ -13,14 +12,14 @@ export async function AppDownloadPanel({ app }: AppDownloadPanelProps) {
   const tApp = await getTranslations(`apps.${app.slug}`);
 
   return (
-    <Card className="h-fit border-border/50 bg-card/35">
-      <CardHeader className="p-4 pb-3">
-        <CardTitle className="flex items-center gap-2 text-base">
+    <aside className="h-fit border-t border-border pt-5">
+      <div>
+        <h2 className="flex items-center gap-2 text-base font-semibold">
           <ShieldCheck className="h-4 w-4 text-primary" />
           {tApp("installNoteTitle")}
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4 p-4 pt-0">
+        </h2>
+      </div>
+      <div className="mt-3 space-y-5">
         <p className="text-sm leading-relaxed text-muted-foreground">
           {tApp("installNote")}
         </p>
@@ -43,7 +42,7 @@ export async function AppDownloadPanel({ app }: AppDownloadPanelProps) {
             </Button>
           )}
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </aside>
   );
 }

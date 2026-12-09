@@ -4,7 +4,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CtaSection } from "@/components/cta-section";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { siteConfig } from "@/lib/site";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -37,22 +36,18 @@ export default async function PricingPage({ params }: Props) {
         description={t("description")}
       />
       <section className="container pb-20">
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid border-t border-border lg:grid-cols-3">
           {plans.map((plan) => (
-            <Card
+            <article
               key={plan.name}
-              className={
-                plan.highlighted
-                  ? "border-primary/40 shadow-glow"
-                  : undefined
-              }
+              className="border-b border-border py-7 lg:border-l lg:px-7 lg:first:border-l-0"
             >
-              <CardHeader>
-                <CardTitle>{plan.name}</CardTitle>
-                <p className="text-3xl font-semibold tracking-tight">{plan.price}</p>
-                <p className="text-sm text-muted-foreground">{plan.description}</p>
-              </CardHeader>
-              <CardContent className="space-y-6">
+              <header>
+                <h2 className="text-lg font-semibold">{plan.name}</h2>
+                <p className="mt-3 text-4xl font-semibold tracking-[-0.04em]">{plan.price}</p>
+                <p className="mt-3 text-sm text-muted-foreground">{plan.description}</p>
+              </header>
+              <div className="mt-7 space-y-6">
                 <ul className="space-y-3">
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex gap-2 text-sm">
@@ -68,8 +63,8 @@ export default async function PricingPage({ params }: Props) {
                 >
                   <a href={`mailto:${siteConfig.email}`}>{plan.cta}</a>
                 </Button>
-              </CardContent>
-            </Card>
+              </div>
+            </article>
           ))}
         </div>
         <p className="mt-12 text-center text-sm text-muted-foreground">
