@@ -122,8 +122,13 @@
           "answer": "This build uses temporary signing and is not Apple-notarized. Open System Settings → Privacy & Security and choose Open Anyway after the first blocked launch."
         }
       ],
-      "screenshots": [],
-      "screenshotTabs": [],
+      "screenshots": [
+        {
+          "alt": "MacClean’s overview in Chinese, showing Quick Scan, Safe Mode, and scan categories",
+          "caption": "MacClean overview"
+        }
+      ],
+      "screenshotTabs": ["Overview"],
       "ctaTitle": "Ready to clean up your Mac?",
       "ctaDescription": "Download the universal build for Apple Silicon and Intel Macs."
     },

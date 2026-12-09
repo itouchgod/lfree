@@ -93,6 +93,14 @@ export const apps: App[] = [
         url: "/downloads/MacClean-universal.dmg",
       },
     ],
+    screenshotLayout: "uniform",
+    screenshots: [
+      {
+        src: "/apps/macclean/overview.jpg",
+        alt: "MacClean’s overview in Chinese, showing Quick Scan, Safe Mode, and scan categories",
+        caption: "MacClean overview",
+      },
+    ],
     features: [
       "Completely uninstall apps together with related service files",
       "Find caches, preferences, containers, and saved state left by removed apps",
