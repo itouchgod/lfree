@@ -25,6 +25,7 @@ export type AppMessages = {
   installNote?: string;
   installationGuide?: string;
   downloadChoose?: string;
+  downloadLabel?: string;
   comingSoon?: string;
   features: string[];
   faq: { question: string; answer: string }[];
@@ -62,6 +63,7 @@ export function mergeAppTranslations(
     dataLocation: t.metadata?.dataLocation ?? base.dataLocation,
     networkAccess: t.metadata?.networkAccess ?? base.networkAccess,
     releaseChannel: t.metadata?.releaseChannel ?? base.releaseChannel,
+    downloadLabel: t.downloadLabel ?? base.downloadLabel,
     features: t.features,
     faq: t.faq,
     screenshots,

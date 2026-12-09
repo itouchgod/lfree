@@ -27,6 +27,7 @@ export const footerHrefs = [
   { href: "/apps/macclean", key: "macclean" as const },
   { href: "/apps/mmh", key: "mmh" as const },
   { href: "/apps/filenest", key: "filenest" as const },
+  { href: "/apps/wubi", key: "wubi" as const },
   { href: "/apps/tab-x", key: "tabx" as const },
   { href: "/docs", key: "documentation" as const },
   { href: "/changelog", key: "changelog" as const },

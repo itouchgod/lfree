@@ -37,6 +37,7 @@ export interface App {
   /** @deprecated Prefer `downloads` for multi-arch macOS builds */
   downloadUrl?: string;
   downloads?: AppDownload[];
+  downloadLabel?: string;
   storeUrl?: string;
   latestVersion?: string;
   releasedAt?: string;
@@ -128,6 +129,89 @@ export const apps: App[] = [
         question: "What if macOS cannot verify the developer?",
         answer:
           "This build uses temporary signing and is not Apple-notarized. Open System Settings → Privacy & Security and choose Open Anyway after the first blocked launch.",
+      },
+    ],
+  },
+  {
+    slug: "wubi",
+    name: "Wubi",
+    iconSrc: "/apps/icons/wubi-logo.png",
+    tagline:
+      "A native Wubi 86 input method for macOS with mixed Pinyin input, local typo suggestions, and numbered candidates",
+    description:
+      "Wubi is a Chinese input method for macOS with about 137,000 Wubi 86 character and phrase entries. Type full Pinyin whenever you are unsure of a character's Wubi code. With longer Pinyin input, you can select a complete result or work through it one character or phrase at a time. Input processing, preferences, and word frequency learning stay on your Mac. Everyday typing works offline without an account.",
+    type: "macOS Chinese Input Method",
+    category: "Productivity",
+    tags: [
+      "Wubi 86",
+      "Chinese input method",
+      "Pinyin",
+      "Offline",
+      "Apple Silicon",
+      "Intel",
+    ],
+    status: "Released",
+    featured: true,
+    published: true,
+    latestVersion: "1.4",
+    releasedAt: "2026-12-09",
+    updatedAt: "2026-12-09",
+    macos: "macOS 12.0 Monterey or later · Apple silicon & Intel",
+    downloadFormat: "Universal DMG (10,810,298 bytes / 10.8 MB)",
+    dataLocation:
+      "Input processing, preferences, and word frequency learning stay on your Mac",
+    networkAccess: "Works offline with no account or network service required",
+    releaseChannel: "Direct download",
+    downloads: [
+      {
+        label: "Universal",
+        arch: "universal",
+        url: "/downloads/Wubi-1.4-Universal.dmg",
+      },
+    ],
+    downloadLabel: "Download for macOS (Universal DMG)",
+    features: [
+      "Type Wubi 86 codes and full Pinyin together. Wubi candidates come first by default, and mixed input can be turned off.",
+      "Get suggestions for transposed letters, repeated keystrokes, adjacent keys, and similar nasal endings, marked with ≈.",
+      "Press 1–9 for a numbered candidate, Space for the first candidate, or Return to insert the letters as typed.",
+      "Use Chinese punctuation and paired quotation marks in Chinese mode, with an option to use English punctuation.",
+      "Let Wubi learn from your selections locally, with controls to turn off learning or clear saved frequencies.",
+      "Open the native settings window from the input menu without keeping an icon in the Dock.",
+    ],
+    homeHighlights: [
+      "Wubi 86 and full Pinyin mixed input with about 137,000 entries",
+      "Local typo suggestions, numbered candidates, and word frequency learning",
+      "One universal DMG for Apple silicon and Intel Macs",
+    ],
+    faq: [
+      {
+        question: "Which Macs are supported?",
+        answer:
+          "Wubi 1.4 targets macOS 12.0 Monterey or later. The universal build is for Apple silicon and Intel. It has been confirmed on an Apple M4 Mac; Intel on Monterey 12.7.6 has not been verified on physical hardware.",
+      },
+      {
+        question: "Does Wubi need an account or internet connection?",
+        answer:
+          "No. Input processing, preferences, and word frequency learning stay on your Mac, and everyday typing works offline.",
+      },
+      {
+        question: "What if macOS cannot verify the developer?",
+        answer:
+          "This build is ad hoc signed and has not been notarized by Apple. Verify that the download is trusted, then use Open Anyway in Privacy & Security if macOS blocks the first launch.",
+      },
+      {
+        question: "Where do the dictionaries come from?",
+        answer:
+          "The Wubi 86 table comes from Rime Wubi (LGPL-3.0), and the Pinyin dictionary comes from Rime's Simplified Chinese Pinyin dictionary (Apache-2.0). Their license files are included in the installer.",
+      },
+    ],
+    screenshotLayout: "uniform",
+    screenshots: [
+      {
+        src: "/apps/wubi/wubi-settings.png",
+        alt: "The General pane of Wubi Settings showing installation status, defaults, and input options",
+        caption:
+          "The General pane of Wubi Settings showing installation status, defaults, and input options",
       },
     ],
   },

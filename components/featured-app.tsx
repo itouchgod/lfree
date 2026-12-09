@@ -11,6 +11,7 @@ const stageClass: Record<string, string> = {
   macclean: "product-stage",
   mmh: "bg-linear-to-br from-[#edf1ff] to-[#e0e7f7]",
   filenest: "bg-linear-to-br from-[#eff0ff] to-[#e8e2fa]",
+  wubi: "bg-linear-to-br from-[#e7efff] to-[#dce9fb]",
   "tab-x": "bg-linear-to-br from-[#fff4e7] to-[#fae7d9]",
 };
 

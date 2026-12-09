@@ -55,10 +55,11 @@ export function AppDownloadButtons({ app, size = "default" }: AppDownloadButtons
           rel={localDownload ? undefined : "noopener noreferrer"}
         >
           <Download className="h-4 w-4" />
-          {t("appVersion", {
-            name: app.name,
-            version: app.latestVersion ?? "",
-          })}
+          {app.downloadLabel ??
+            t("appVersion", {
+              name: app.name,
+              version: app.latestVersion ?? "",
+            })}
         </a>
       </Button>
     );

@@ -1,12 +1,13 @@
 {
   "meta": {
     "siteTitle": "LFree — itouchgod 的本地优先应用",
-    "siteDescription": "MacClean、MMH、FileNest 与 Tab X — 面向 macOS 与浏览器的实用本地优先工具。"
+    "siteDescription": "MacClean、五笔、MMH、FileNest 与 Tab X — 面向 macOS 与浏览器的实用本地优先工具。"
   },
   "nav": {
     "apps": "应用",
     "mmh": "MMH",
     "filenest": "FileNest",
+    "wubi": "五笔",
     "tabx": "Tab X",
     "docs": "文档",
     "blog": "文章",
@@ -256,6 +257,67 @@
       "ctaTitle": "关于 FileNest 有问题？",
       "ctaDescription": "欢迎邮件反馈问题或功能建议。"
     },
+    "wubi": {
+      "name": "五笔",
+      "tagline": "原生 macOS 五笔 86 输入法，支持全拼混输、本地纠错和数字选词。",
+      "description": "五笔是一款面向 macOS 的中文输入法，内置约 13.7 万条五笔 86 字词编码。遇到不熟悉拆法的字，可以直接用全拼查找。长拼音支持选整句候选，也可以逐段选择单字和词组。输入处理、设置和词频学习都在本机完成，日常输入可离线使用，无需登录。",
+      "type": "macOS 中文输入法",
+      "category": "效率",
+      "tags": ["五笔 86", "中文输入法", "全拼", "离线", "Apple 芯片", "Intel"],
+      "homeHighlights": [
+        "五笔 86 与全拼混输，内置约 13.7 万条字词编码",
+        "本地纠错、数字选词与词频学习",
+        "Apple 芯片与 Intel 共用一份通用版 DMG"
+      ],
+      "metadata": {
+        "macos": "macOS 12.0 Monterey 或更新版本 · Apple 芯片与 Intel",
+        "downloadFormat": "通用版 DMG（10,810,298 字节 / 约 10.8 MB）",
+        "dataLocation": "输入处理、设置和词频学习均保留在 Mac 本机",
+        "networkAccess": "日常输入可离线使用，无需账号或网络服务",
+        "releaseChannel": "直接下载"
+      },
+      "installNoteTitle": "安装五笔",
+      "installNote": "打开下载的 DMG，在磁盘映像中双击「五笔设置」；点击「安装输入法」，按 macOS 提示允许启用五笔；再从菜单栏的输入菜单切换到「五笔」，并推出磁盘映像。当前构建采用临时签名（ad hoc），未经 Apple 公证；如被 macOS 拦截，请先核对下载完整性，再到「隐私与安全性」中选择「仍要打开」。",
+      "installationGuide": "安装指南 →",
+      "downloadChoose": "下载 {name} {version}：",
+      "downloadLabel": "下载 macOS 通用版（DMG）",
+      "comingSoon": "即将推出",
+      "features": [
+        "五笔 86 与全拼混输。默认五笔候选优先，也可在设置中关闭混输。",
+        "常见拼写纠错。可提示字母颠倒、重复键、相邻键误触和鼻音韵尾混淆。纠错候选标记为「≈」。",
+        "数字选词。候选按 1–9 编号，按数字键选词，按空格选当前页首项，按回车原样输入字母。",
+        "中文标点。中文模式可使用中文标点和成对引号，也可按习惯切换英文标点。",
+        "本地词频。可根据选词调整候选顺序，词频可关闭或清除。",
+        "原生设置。从菜单栏的五笔输入菜单打开。设置窗口不占用 Dock。"
+      ],
+      "faq": [
+        {
+          "question": "支持哪些 Mac？",
+          "answer": "五笔 1.4 的最低构建目标为 macOS 12.0 Monterey，Apple 芯片和 Intel 共用通用版。已在 Apple M4 上确认运行；Intel 上的 Monterey 12.7.6 尚未做真机验证。"
+        },
+        {
+          "question": "五笔需要账号或联网吗？",
+          "answer": "不需要。输入处理、设置和词频学习均在 Mac 本机完成，日常输入可以离线使用。"
+        },
+        {
+          "question": "macOS 无法验证开发者怎么办？",
+          "answer": "当前构建采用临时签名（ad hoc），未经 Apple 公证。请先确认安装包来自可信来源并核对完整性；若首次打开被阻止，可在「隐私与安全性」中选择「仍要打开」。"
+        },
+        {
+          "question": "词库来自哪里？",
+          "answer": "五笔 86 码表来自 Rime 五笔（LGPL-3.0），拼音词库来自 Rime 袖珍简化字拼音（Apache-2.0）；许可文件随安装包提供。"
+        }
+      ],
+      "screenshots": [
+        {
+          "alt": "五笔设置的「常用」页，显示安装状态、初始状态和基本输入选项",
+          "caption": "五笔设置的「常用」页，显示安装状态、初始状态和基本输入选项"
+        }
+      ],
+      "screenshotTabs": ["常用"],
+      "ctaTitle": "关于五笔有问题？",
+      "ctaDescription": "欢迎邮件反馈问题或功能建议。"
+    },
     "tab-x": {
       "name": "Tab X",
       "tagline": "在 Chrome 新标签页按网站分组，一键关闭重复标签",
@@ -473,6 +535,7 @@
     "macclean": "MacClean",
     "mmh": "MMH",
     "filenest": "FileNest",
+    "wubi": "五笔",
     "tabx": "Tab X",
     "documentation": "文档",
     "blog": "文章",

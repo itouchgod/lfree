@@ -96,6 +96,7 @@ lib/
 
 | App | 仓库 | 版本 |
 |-----|------|------|
+| Wubi | 站内直接下载 | v1.4 |
 | MMH | [itouchgod/mmh](https://github.com/itouchgod/mmh) | v1.0.0 |
 | FileNest | [itouchgod/filenest](https://github.com/itouchgod/filenest) | v0.1.3 |
 | Tab X | [itouchgod/tab-x](https://github.com/itouchgod/tab-x) | v2.0.1 |
