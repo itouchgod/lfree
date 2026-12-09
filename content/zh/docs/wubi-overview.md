@@ -16,7 +16,7 @@ category: "五笔"
 - **架构：** Apple 芯片和 Intel 共用通用版
 - **文件大小：** 10,810,009 字节（约 10.8 MB）
 - **SHA-256：** `bee7b03acce8e7a9106245261d8043e31d65632f1a56c3609e9084ad9302a6de`
-- **兼容性确认：** 已在 Apple M4 上确认运行；Intel 上的 Monterey 12.7.6 尚未做真机验证。
+- **兼容性确认：** 已在 Apple M4 Mac 和运行 macOS Monterey 12.7.6 的 Intel Mac 上确认可运行。
 
 ## 安装
 

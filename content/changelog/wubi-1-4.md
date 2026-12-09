@@ -19,4 +19,4 @@ highlights:
 
 - Minimum target: macOS 12.0 Monterey
 - Universal build for Apple silicon and Intel
-- Confirmed on Apple M4; Intel on Monterey 12.7.6 has not been verified on physical hardware
+- Confirmed to run on an Apple M4 Mac and on an Intel Mac running macOS Monterey 12.7.6.

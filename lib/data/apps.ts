@@ -187,7 +187,7 @@ export const apps: App[] = [
       {
         question: "Which Macs are supported?",
         answer:
-          "Wubi 1.4 targets macOS 12.0 Monterey or later. The universal build is for Apple silicon and Intel. It has been confirmed on an Apple M4 Mac; Intel on Monterey 12.7.6 has not been verified on physical hardware.",
+          "Wubi 1.4 targets macOS 12.0 Monterey or later. The universal build is for Apple silicon and Intel. It has been confirmed to run on an Apple M4 Mac and on an Intel Mac running macOS Monterey 12.7.6.",
       },
       {
         question: "Does Wubi need an account or internet connection?",

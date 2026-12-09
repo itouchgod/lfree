@@ -16,7 +16,7 @@ Wubi is a native Chinese input method for macOS with about 137,000 Wubi 86 chara
 - **Architecture:** One universal build for Apple silicon and Intel
 - **File size:** 10,810,009 bytes (about 10.8 MB)
 - **SHA-256:** `bee7b03acce8e7a9106245261d8043e31d65632f1a56c3609e9084ad9302a6de`
-- **Compatibility check:** Confirmed on Apple M4. Intel on Monterey 12.7.6 has not been verified on physical hardware.
+- **Compatibility check:** Confirmed to run on an Apple M4 Mac and on an Intel Mac running macOS Monterey 12.7.6.
 
 ## Installation
 

@@ -19,4 +19,4 @@ highlights:
 
 - 最低构建目标：macOS 12.0 Monterey
 - Apple 芯片和 Intel 共用通用版
-- 已在 Apple M4 上确认运行；Intel 上的 Monterey 12.7.6 尚未做真机验证
+- 已在 Apple M4 Mac 和运行 macOS Monterey 12.7.6 的 Intel Mac 上确认可运行。
