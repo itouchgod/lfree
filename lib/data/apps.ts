@@ -157,7 +157,7 @@ export const apps: App[] = [
     releasedAt: "2026-12-09",
     updatedAt: "2026-12-09",
     macos: "macOS 12.0 Monterey or later · Apple silicon & Intel",
-    downloadFormat: "Universal DMG (10,810,298 bytes / 10.8 MB)",
+    downloadFormat: "Universal DMG (10,810,009 bytes / 10.8 MB)",
     dataLocation:
       "Input processing, preferences, and word frequency learning stay on your Mac",
     networkAccess: "Works offline with no account or network service required",
