@@ -8,9 +8,10 @@ import { getAppDownloads, type App } from "@/lib/data/apps";
 interface AppDownloadButtonsProps {
   app: App;
   size?: "default" | "lg";
+  compact?: boolean;
 }
 
-export function AppDownloadButtons({ app, size = "default" }: AppDownloadButtonsProps) {
+export function AppDownloadButtons({ app, size = "default", compact = false }: AppDownloadButtonsProps) {
   const t = useTranslations("download");
   const tApp = useTranslations(`apps.${app.slug}`);
   const downloads = getAppDownloads(app);
@@ -55,7 +56,7 @@ export function AppDownloadButtons({ app, size = "default" }: AppDownloadButtons
           rel={localDownload ? undefined : "noopener noreferrer"}
         >
           <Download className="h-4 w-4" />
-          {app.downloadLabel ??
+          {compact ? t("download") : app.downloadLabel ??
             t("appVersion", {
               name: app.name,
               version: app.latestVersion ?? "",

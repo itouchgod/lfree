@@ -24,22 +24,16 @@ export function HomeHero({
   description: string;
   cta: string;
 }) {
-  const titleLines = title.includes("，")
-    ? [title.slice(0, title.indexOf("，") + 1), title.slice(title.indexOf("，") + 1)]
-    : title.includes(". ")
-      ? [title.slice(0, title.indexOf(". ") + 1), title.slice(title.indexOf(". ") + 2)]
-      : [title];
-
   return (
-    <section className="container grid min-h-[min(46rem,calc(100svh-4.5rem))] items-center gap-10 border-b border-border py-16 lg:grid-cols-[minmax(0,0.95fr)_minmax(28rem,1.05fr)] lg:py-20">
+    <section className="container grid items-center gap-8 border-b border-border py-12 sm:py-14 lg:grid-cols-2 lg:gap-10 lg:py-16">
       <div className="relative z-10 max-w-3xl">
-        <h1 className="text-[clamp(3.7rem,8vw,7rem)] leading-[0.88] font-semibold tracking-[-0.075em]">
-          {titleLines.map((line) => <span key={line} className="block">{line}</span>)}
+        <h1 className="display-title whitespace-pre-line text-[clamp(2.25rem,5.1vw,4.75rem)]">
+          {title}
         </h1>
-        <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-2xl">
+        <p className="mt-5 max-w-[38ch] text-base leading-relaxed text-muted-foreground sm:text-lg lg:text-xl">
           {description}
         </p>
-        <Button asChild size="lg" className="mt-9">
+        <Button asChild size="lg" className="mt-7">
           <Link href="/apps">
             {cta}
             <ArrowDownRight className="size-4" aria-hidden />
@@ -47,7 +41,7 @@ export function HomeHero({
         </Button>
       </div>
 
-      <div className="relative mx-auto aspect-[1.15/1] w-full max-w-[38rem]" aria-hidden>
+      <div className="relative mx-auto aspect-[1.55/1] w-full max-w-[32rem]" aria-hidden>
         <div className="absolute inset-x-[4%] bottom-[13%] h-[42%] rounded-[50%] border-t border-primary/70 [transform:rotate(-10deg)]" />
         {apps.map((app, index) => (
           <AppIcon

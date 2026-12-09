@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 const ROTATION_MS = 6000;
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
-const controlClass = "inline-flex size-10 items-center justify-center rounded-full border border-border bg-card text-secondary-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+const controlClass = "inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border/75 bg-card text-secondary-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 function subscribeToMotion(onChange: () => void) {
   const query = window.matchMedia(REDUCED_MOTION);
@@ -81,10 +81,49 @@ export function FeaturedCarousel({ slides }: { slides: { name: string; content: 
         chooseSlide(current + (event.key === "ArrowLeft" ? -1 : 1));
       }}
     >
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-x-5 gap-y-2 sm:mb-8">
+        <div className="flex flex-wrap items-center gap-1" role="group" aria-label={t("choose")}>
+          {slides.map(({ name }, index) => (
+            <button
+              key={name}
+              type="button"
+              className={cn(
+                "min-h-10 rounded-full px-2.5 text-sm leading-none font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:px-4",
+                current === index ? "bg-accent text-accent-foreground" : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+              )}
+              aria-controls={viewportId}
+              aria-label={t("show", { name })}
+              aria-current={current === index ? "true" : undefined}
+              onClick={() => chooseSlide(index)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+        <div className="ml-auto flex items-center gap-1.5">
+          <button
+            ref={rotationButtonRef}
+            type="button"
+            className={controlClass}
+            aria-controls={viewportId}
+            aria-label={playing ? t("pause") : t("play")}
+            onClick={() => setRotation(!playing)}
+          >
+            {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
+          </button>
+          <button type="button" className={controlClass} aria-controls={viewportId} aria-label={t("previous")} onClick={() => chooseSlide(current - 1)}>
+            <ChevronLeft className="size-5" aria-hidden />
+          </button>
+          <button type="button" className={controlClass} aria-controls={viewportId} aria-label={t("next")} onClick={() => chooseSlide(current + 1)}>
+            <ChevronRight className="size-5" aria-hidden />
+          </button>
+        </div>
+      </div>
+
       <div
         ref={viewportRef}
         id={viewportId}
-        className="grid w-full snap-x snap-mandatory auto-cols-[100%] grid-flow-col overflow-x-auto overscroll-x-contain rounded-[1.35rem] [scrollbar-width:none]"
+        className="grid w-full snap-x snap-mandatory auto-cols-[100%] grid-flow-col overflow-x-auto overscroll-x-contain [scrollbar-width:none]"
         onPointerDown={() => setRotation(false)}
         onScroll={(event) => {
           const { clientWidth, scrollLeft } = event.currentTarget;
@@ -97,42 +136,6 @@ export function FeaturedCarousel({ slides }: { slides: { name: string; content: 
             {content}
           </div>
         ))}
-      </div>
-
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-x-2">
-        <button
-          ref={rotationButtonRef}
-          type="button"
-          className={controlClass}
-          aria-controls={viewportId}
-          aria-label={playing ? t("pause") : t("play")}
-          onClick={() => setRotation(!playing)}
-        >
-          {playing ? <Pause className="size-4" aria-hidden /> : <Play className="size-4" aria-hidden />}
-        </button>
-        <div className="flex items-center justify-center gap-0.5" role="group" aria-label={t("choose")}>
-          {slides.map(({ name }, index) => (
-            <button
-              key={name}
-              type="button"
-              className="grid size-8 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-ring sm:size-10"
-              aria-controls={viewportId}
-              aria-label={t("show", { name })}
-              aria-current={current === index ? "true" : undefined}
-              onClick={() => chooseSlide(index)}
-            >
-              <span className={cn("h-2.5 rounded-full transition-[width,background-color] motion-reduce:transition-none", current === index ? "w-6 bg-primary" : "w-2.5 bg-muted-foreground/45")} />
-            </button>
-          ))}
-        </div>
-        <div className="flex items-center gap-1.5">
-          <button type="button" className={controlClass} aria-controls={viewportId} aria-label={t("previous")} onClick={() => chooseSlide(current - 1)}>
-            <ChevronLeft className="size-5" aria-hidden />
-          </button>
-          <button type="button" className={controlClass} aria-controls={viewportId} aria-label={t("next")} onClick={() => chooseSlide(current + 1)}>
-            <ChevronRight className="size-5" aria-hidden />
-          </button>
-        </div>
       </div>
       <span className="sr-only" aria-live={playing ? "off" : "polite"}>{slides[current]?.name}</span>
     </section>

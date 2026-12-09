@@ -7,15 +7,15 @@ export function AppCard({ app, statusLabel }: { app: App; statusLabel?: string }
   return (
     <Link
       href={`/apps/${app.slug}`}
-      className="group grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 border-t border-border py-5 transition-colors last:border-b hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:gap-6 sm:py-6"
+      className="group grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3.5 border-t border-border py-4 transition-colors last:border-b focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:gap-5 sm:py-5"
     >
-      <AppIcon app={app} size={72} className="size-14 transition-transform duration-300 group-hover:-translate-y-1 sm:size-[4.5rem]" sizes="(min-width: 640px) 72px, 56px" decorative />
-      <div className="min-w-0 sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-8">
+      <AppIcon app={app} size={60} className="size-12 transition-transform duration-300 motion-safe:group-hover:-translate-y-0.5 sm:size-[3.75rem]" sizes="(min-width: 640px) 60px, 48px" decorative />
+      <div className="min-w-0 md:grid md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-8">
         <div>
-          <h3 className="text-xl leading-tight font-semibold tracking-[-0.025em] text-foreground sm:text-2xl">{app.name}</h3>
-          <p className="mt-1 line-clamp-1 text-sm leading-snug text-muted-foreground sm:text-base">{app.tagline}</p>
+          <h3 className="text-lg leading-snug font-semibold tracking-[-0.015em] transition-colors group-hover:text-primary sm:text-[1.375rem]">{app.name}</h3>
+          <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground sm:text-[0.9375rem]">{app.tagline}</p>
         </div>
-        <p className="mt-2 text-xs text-muted-foreground sm:mt-0 sm:text-sm">
+        <p className="mt-1.5 text-xs tabular-nums text-muted-foreground md:mt-0 md:text-sm">
           {[app.type, app.latestVersion && `v${app.latestVersion}`, app.status !== "Released" && statusLabel].filter(Boolean).join(" · ")}
         </p>
       </div>
